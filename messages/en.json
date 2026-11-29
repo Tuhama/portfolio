@@ -73,7 +73,7 @@
       },
       "german": {
         "name": "German",
-        "level": "A2 (B1 exam 12/2026)"
+        "level": "A2 (B1 course in progress, telc B1 exam 11 Dec 2026)"
       }
     }
   },
@@ -86,17 +86,17 @@
     "items": {
       "freelance": {
         "role": "Senior Frontend Engineer (Freelance)",
-        "company": "Self-employed · Remote · part-time",
+        "company": "Client: law firm in Qatar · Remote · part-time",
         "period": "09/2025 – Present",
         "description": "Client work, alongside my open-source projects.",
         "highlights": [
-          "Built SharePoint-based document management for a Qatari law firm’s case management system with React, Redux Toolkit, TanStack Query, the Microsoft Graph API, and Entra ID login (MSAL); live and used by about 100 staff."
+          "Built SharePoint-based document management for a Qatari law firm’s case management system with React, Redux Toolkit (RTK Query), the Microsoft Graph API, and Entra ID login (MSAL); live and used by about 100 staff."
         ],
         "tags": [
           "React",
           "TypeScript",
           "Redux Toolkit",
-          "TanStack Query",
+          "RTK Query",
           "MSAL",
           "Microsoft Graph",
           "Entra ID"
@@ -114,7 +114,7 @@
           "Cut 10,000-row report rendering from about 20 seconds to under a second with pagination and list virtualization; reduced initial load with code splitting.",
           "Built role-based access control (RBAC) end to end, from permission management screens to permission-filtered routes and navigation.",
           "Built a PDF report engine on jsPDF that renders QtRPT XML templates with page bands, expressions, images, and barcodes.",
-          "Built the data layer with Redux Toolkit and RTK Query, tested with Jest and Cypress, and delivered through Jenkins CI/CD with Gitea in a Scrum team."
+          "Built the data layer with Redux Toolkit and RTK Query, tested with Jest and Cypress, and delivered through Jenkins CI/CD with Gitea in an agile Scrum team using Jira and Confluence."
         ],
         "tags": [
           "React",
@@ -211,10 +211,11 @@
         "title": "Law Firm Case Management"
       },
       "stromblick": {
-        "description": "Open-source dashboard of Germany’s electricity market on SMARD open data, with an AI assistant (Gemini, tool calling) that explains a day using the dashboard’s own data. React 19, Express, Prisma, and PostgreSQL in a TypeScript monorepo.",
+        "description": "Open-source dashboard of Germany’s electricity market on SMARD open data. Interactive ECharts price and generation charts stay fast with a year of 15-minute data, with data tables as an accessible fallback. An AI assistant (Gemini, tool calling) explains a day using the dashboard’s own data. React 19, Express, Prisma, and PostgreSQL in a TypeScript monorepo.",
         "tags": [
           "React",
           "TypeScript",
+          "ECharts",
           "Express",
           "Prisma",
           "PostgreSQL",
@@ -253,9 +254,13 @@
           "Jenkins",
           "GitHub Actions",
           "Gitea",
-          "CI/CD"
+          "CI/CD",
+          "Jira",
+          "Confluence",
+          "GitHub Copilot",
+          "Claude Code"
         ],
-        "title": "Backend & DevOps"
+        "title": "Backend, DevOps & tools"
       },
       "frontend": {
         "items": [
@@ -263,11 +268,14 @@
           "Next.js",
           "TypeScript",
           "Redux Toolkit",
+          "RTK Query",
           "TanStack Query",
           "Zustand",
           "Zod",
+          "GraphQL (basics)",
           "Tailwind CSS",
           "Ant Design",
+          "ECharts",
           "shadcn/ui",
           "Framer Motion",
           "i18next",
@@ -286,6 +294,7 @@
           "Testing Library",
           "Cypress",
           "Playwright",
+          "Storybook",
           "TDD",
           "Microsoft Graph API",
           "Content Security Policy",

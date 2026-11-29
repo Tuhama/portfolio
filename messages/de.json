@@ -20,7 +20,7 @@
     "empty": "Keine Ergebnisse gefunden.",
     "groups": {
       "suggestions": "Vorschläge",
-      "theme": "Thema"
+      "theme": "Design"
     },
     "hint": "Drücken Sie <shortcut></shortcut> zum Suchen",
     "items": {
@@ -42,7 +42,7 @@
     "email": "E-Mail",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "title": "Sprechen wir"
+    "title": "Lassen Sie uns sprechen"
   },
   "Education": {
     "title": "Studium & Sprachen",
@@ -73,7 +73,7 @@
       },
       "german": {
         "name": "Deutsch",
-        "level": "A2 (B1-Prüfung 12/2026)"
+        "level": "A2 (B1-Kurs läuft, telc-B1-Prüfung am 11.12.2026)"
       }
     }
   },
@@ -86,17 +86,17 @@
     "items": {
       "freelance": {
         "role": "Senior Frontend Engineer (Freelance)",
-        "company": "Selbstständig · Remote · Teilzeit",
+        "company": "Kunde: Anwaltskanzlei in Katar · Remote · Teilzeit",
         "period": "09/2025 – heute",
         "description": "Kundenprojekte, neben meinen Open-Source-Projekten.",
         "highlights": [
-          "SharePoint-basierte Dokumentenverwaltung für das Fallverwaltungssystem einer katarischen Anwaltskanzlei umgesetzt, mit React, Redux Toolkit, TanStack Query, der Microsoft Graph API und Entra-ID-Anmeldung (MSAL); live und von rund 100 Mitarbeitenden genutzt."
+          "SharePoint-basierte Dokumentenverwaltung für das Fallverwaltungssystem einer katarischen Anwaltskanzlei umgesetzt, mit React, Redux Toolkit (RTK Query), der Microsoft Graph API und Entra-ID-Anmeldung (MSAL); live und von rund 100 Mitarbeitenden genutzt."
         ],
         "tags": [
           "React",
           "TypeScript",
           "Redux Toolkit",
-          "TanStack Query",
+          "RTK Query",
           "MSAL",
           "Microsoft Graph",
           "Entra ID"
@@ -109,12 +109,12 @@
         "description": "Frontend-Leitung eines ERP mit 12 Modulen (150.000 Zeilen React und TypeScript) für mittelständische Unternehmen in der Golfregion, auf Arabisch und Englisch mit Rechts-nach-links-Layouts. Bis 05/2025 parallel zur Tätigkeit in der Finanzdirektion.",
         "highlights": [
           "Frontend-Architektur, Coding-Guidelines und ESLint-Regeln festgelegt; finale Prüfung aller Pull Requests; vier Junior-Entwickler betreut und Bewerbungsgespräche geführt.",
-          "Die Oberflächen der Module Finanzen und Zahlungen umgesetzt: Kontenplan, Buchungssätze, Steuermeldungen, Bankschecks, Kundenzahlungen und Abstimmung.",
+          "Die Oberflächen der Module Finanzen und Zahlungen umgesetzt: Kontenplan, Buchungssätze, Steuererklärungen, Bankschecks, Kundenzahlungen und Abstimmung.",
           "Seitenvorlagen und eine wiederverwendbare Komponentenbibliothek entwickelt, die in mehr als der Hälfte der über 1.300 Moduldateien genutzt wird.",
           "Renderzeit von Berichten mit 10.000 Zeilen durch Paginierung und Listen-Virtualisierung von rund 20 Sekunden auf unter eine Sekunde gesenkt; Initialladezeit durch Code-Splitting reduziert.",
           "Rollenbasierte Zugriffskontrolle (RBAC) durchgängig umgesetzt, von der Berechtigungsverwaltung bis zu gefilterten Routen und Navigation.",
           "Eine PDF-Report-Engine auf Basis von jsPDF entwickelt, die QtRPT-XML-Vorlagen mit Seitenbereichen, Ausdrücken, Bildern und Barcodes rendert.",
-          "Die Datenschicht mit Redux Toolkit und RTK Query aufgebaut, mit Jest und Cypress getestet und über Jenkins-CI/CD mit Gitea in einem Scrum-Team ausgeliefert."
+          "Die Datenschicht mit Redux Toolkit und RTK Query aufgebaut, mit Jest und Cypress getestet und über Jenkins-CI/CD mit Gitea ausgeliefert, in einem agilen Scrum-Team mit Jira und Confluence."
         ],
         "tags": [
           "React",
@@ -135,7 +135,7 @@
         "period": "07/2008 – 05/2025",
         "description": "Ab 07/2008 Software Engineer in der IT-Abteilung, ab 10/2018 Leitung der Abteilung Analyse und Software.",
         "highlights": [
-          "Als Software Engineer ein Lagerverwaltungssystem entworfen und entwickelt und es als Abteilungsleitung weiterentwickelt (Spring-Boot-REST-API mit JWT, React, Ant Design); es ersetzte die Bestandsführung auf Papier.",
+          "Als Software Engineer ein Lagerverwaltungssystem entworfen und entwickelt und es als Abteilungsleiterin weiterentwickelt (Spring-Boot-REST-API mit JWT, React, Ant Design); es ersetzte die Bestandsführung auf Papier.",
           "Ein Team von bis zu vier Ingenieuren in Systemanalyse und Softwareentwicklung geführt.",
           "Bei jeder Einführung neuer landesweiter Systeme durch das Ministerium Dutzende Mitarbeitende geschult, darunter Steuersysteme, bei denen Verarbeitungsfehler rechtliche Haftung nach sich ziehen."
         ],
@@ -211,10 +211,11 @@
         "title": "Fallverwaltung für Kanzleien"
       },
       "stromblick": {
-        "description": "Open-Source-Dashboard zum deutschen Strommarkt auf Basis der SMARD-Daten, mit einem KI-Assistenten (Gemini, Tool Calling), der einen Tag anhand der Daten des Dashboards erklärt. React 19, Express, Prisma und PostgreSQL in einem TypeScript-Monorepo.",
+        "description": "Open-Source-Dashboard zum deutschen Strommarkt auf Basis der SMARD-Daten. Interaktive ECharts-Diagramme für Strompreise und Erzeugung bleiben auch mit einem Jahr 15-Minuten-Daten flüssig, mit Datentabellen als barrierefreie Alternative. Ein KI-Assistent (Gemini, Tool Calling) erklärt einen Tag anhand der Daten des Dashboards. React 19, Express, Prisma und PostgreSQL in einem TypeScript-Monorepo.",
         "tags": [
           "React",
           "TypeScript",
+          "ECharts",
           "Express",
           "Prisma",
           "PostgreSQL",
@@ -253,9 +254,13 @@
           "Jenkins",
           "GitHub Actions",
           "Gitea",
-          "CI/CD"
+          "CI/CD",
+          "Jira",
+          "Confluence",
+          "GitHub Copilot",
+          "Claude Code"
         ],
-        "title": "Backend & DevOps"
+        "title": "Backend, DevOps & Tools"
       },
       "frontend": {
         "items": [
@@ -263,11 +268,14 @@
           "Next.js",
           "TypeScript",
           "Redux Toolkit",
+          "RTK Query",
           "TanStack Query",
           "Zustand",
           "Zod",
+          "GraphQL (Grundkenntnisse)",
           "Tailwind CSS",
           "Ant Design",
+          "ECharts",
           "shadcn/ui",
           "Framer Motion",
           "i18next",
@@ -286,6 +294,7 @@
           "Testing Library",
           "Cypress",
           "Playwright",
+          "Storybook",
           "TDD",
           "Microsoft Graph API",
           "Content Security Policy",

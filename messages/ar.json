@@ -38,7 +38,7 @@
     "title": "قائمة الأوامر"
   },
   "Contact": {
-    "description": "تبحث عن مهندسة واجهات أمامية خبيرة؟ راسلني أو تواصل على LinkedIn أو حمّل سيرتي الذاتية.",
+    "description": "تبحث عن مهندسة واجهات أمامية خبيرة؟ راسلني أو تواصل معي على LinkedIn أو حمّل سيرتي الذاتية.",
     "email": "البريد الإلكتروني",
     "github": "GitHub",
     "linkedin": "LinkedIn",
@@ -73,7 +73,7 @@
       },
       "german": {
         "name": "الألمانية",
-        "level": "A2 (امتحان B1 في 12/2026)"
+        "level": "A2 (أتابع دورة B1، وامتحان telc B1 في 11/12/2026)"
       }
     }
   },
@@ -86,17 +86,17 @@
     "items": {
       "freelance": {
         "role": "مهندسة واجهات أمامية خبيرة (عمل حر)",
-        "company": "عمل حر · عن بُعد · دوام جزئي",
+        "company": "العميل: مكتب محاماة في قطر · عن بُعد · دوام جزئي",
         "period": "09/2025 – حتى الآن",
         "description": "مشاريع للعملاء، إلى جانب مشاريعي مفتوحة المصدر.",
         "highlights": [
-          "بناء نظام إدارة مستندات قائم على SharePoint لنظام إدارة القضايا لمكتب محاماة قطري، بـ React و Redux Toolkit و TanStack Query و Microsoft Graph API وتسجيل الدخول عبر Entra ID ‏(MSAL)؛ يعمل حالياً ويستخدمه نحو 100 موظف."
+          "بناء نظام إدارة مستندات قائم على SharePoint لنظام إدارة القضايا لمكتب محاماة قطري، بـ React و Redux Toolkit ‏(RTK Query) و Microsoft Graph API وتسجيل الدخول عبر Entra ID ‏(MSAL)؛ يعمل حالياً ويستخدمه نحو 100 موظف."
         ],
         "tags": [
           "React",
           "TypeScript",
           "Redux Toolkit",
-          "TanStack Query",
+          "RTK Query",
           "MSAL",
           "Microsoft Graph",
           "Entra ID"
@@ -114,7 +114,7 @@
           "تقليص زمن عرض التقارير ذات 10,000 صف من نحو 20 ثانية إلى أقل من ثانية عبر التقسيم إلى صفحات والعرض الافتراضي للقوائم، وتقليل زمن التحميل الأولي بتقسيم الشيفرة.",
           "بناء نظام التحكم بالوصول حسب الأدوار (RBAC) بالكامل، من شاشات إدارة الصلاحيات إلى المسارات والقوائم المفلترة حسب الصلاحيات.",
           "بناء محرك تقارير PDF على jsPDF يعرض قوالب QtRPT بصيغة XML مع أشرطة الصفحات والتعابير والصور والباركود.",
-          "بناء طبقة البيانات بـ Redux Toolkit و RTK Query، مع اختبارات Jest و Cypress، والتسليم عبر Jenkins CI/CD مع Gitea ضمن فريق Scrum."
+          "بناء طبقة البيانات بـ Redux Toolkit و RTK Query، مع اختبارات Jest و Cypress، والتسليم عبر Jenkins CI/CD مع Gitea ضمن فريق Scrum رشيق يستخدم Jira و Confluence."
         ],
         "tags": [
           "React",
@@ -211,10 +211,11 @@
         "title": "نظام إدارة قضايا لمكتب محاماة"
       },
       "stromblick": {
-        "description": "لوحة بيانات مفتوحة المصدر لسوق الكهرباء في ألمانيا مبنية على بيانات SMARD المفتوحة، مع مساعد ذكاء اصطناعي (Gemini مع استدعاء الأدوات) يشرح يوماً معيناً بالاعتماد على بيانات اللوحة نفسها. React 19 و Express و Prisma و PostgreSQL ضمن مستودع TypeScript أحادي.",
+        "description": "لوحة بيانات مفتوحة المصدر لسوق الكهرباء في ألمانيا مبنية على بيانات SMARD المفتوحة. تبقى مخططات ECharts التفاعلية للأسعار والإنتاج سريعة حتى مع بيانات عام كامل بفواصل 15 دقيقة، مع جداول بيانات كبديل يسهّل الوصول. ومساعد ذكاء اصطناعي (Gemini مع استدعاء الأدوات) يشرح يوماً معيناً بالاعتماد على بيانات اللوحة نفسها. React 19 و Express و Prisma و PostgreSQL ضمن مستودع TypeScript أحادي.",
         "tags": [
           "React",
           "TypeScript",
+          "ECharts",
           "Express",
           "Prisma",
           "PostgreSQL",
@@ -253,9 +254,13 @@
           "Jenkins",
           "GitHub Actions",
           "Gitea",
-          "CI/CD"
+          "CI/CD",
+          "Jira",
+          "Confluence",
+          "GitHub Copilot",
+          "Claude Code"
         ],
-        "title": "الخلفية و DevOps"
+        "title": "الخلفية و DevOps والأدوات"
       },
       "frontend": {
         "items": [
@@ -263,11 +268,14 @@
           "Next.js",
           "TypeScript",
           "Redux Toolkit",
+          "RTK Query",
           "TanStack Query",
           "Zustand",
           "Zod",
+          "GraphQL (أساسيات)",
           "Tailwind CSS",
           "Ant Design",
+          "ECharts",
           "shadcn/ui",
           "Framer Motion",
           "i18next",
@@ -286,6 +294,7 @@
           "Testing Library",
           "Cypress",
           "Playwright",
+          "Storybook",
           "TDD",
           "Microsoft Graph API",
           "Content Security Policy",
