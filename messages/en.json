@@ -211,7 +211,7 @@
         "title": "Law Firm Case Management"
       },
       "stromblick": {
-        "description": "Open-source dashboard of Germany’s electricity market on SMARD open data. Interactive ECharts price and generation charts stay fast with a year of 15-minute data, with data tables as an accessible fallback. An AI assistant (Gemini, tool calling) explains a day using the dashboard’s own data. React 19, Express, Prisma, and PostgreSQL in a TypeScript monorepo.",
+        "description": "Open-source dashboard of Germany’s electricity market on SMARD open data. Interactive ECharts price and generation charts stay fast with a year of 15-minute data, with data tables as an accessible fallback. An AI assistant (Gemini, tool calling) explains a day using the dashboard’s own data. React 19, Express, Prisma, and PostgreSQL in a Turborepo monorepo with shared Zod schemas and OpenAPI docs (Scalar). Accessibility tested with axe, errors reported to Sentry, decisions recorded in architecture decision records, hosted on Vercel, Railway, and Neon.",
         "tags": [
           "React",
           "TypeScript",
@@ -219,6 +219,8 @@
           "Express",
           "Prisma",
           "PostgreSQL",
+          "Turborepo",
+          "OpenAPI",
           "Gemini"
         ],
         "title": "Stromblick"
@@ -246,11 +248,13 @@
           "Node.js",
           "Express",
           "Prisma",
+          "OpenAPI (Scalar)",
           "Java Spring Boot",
           "MySQL",
           "PostgreSQL",
           "Gemini API",
           "Docker",
+          "Turborepo",
           "Jenkins",
           "GitHub Actions",
           "Gitea",

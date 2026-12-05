@@ -211,7 +211,7 @@
         "title": "Fallverwaltung für Kanzleien"
       },
       "stromblick": {
-        "description": "Open-Source-Dashboard zum deutschen Strommarkt auf Basis der SMARD-Daten. Interaktive ECharts-Diagramme für Strompreise und Erzeugung bleiben auch mit einem Jahr 15-Minuten-Daten flüssig, mit Datentabellen als barrierefreie Alternative. Ein KI-Assistent (Gemini, Tool Calling) erklärt einen Tag anhand der Daten des Dashboards. React 19, Express, Prisma und PostgreSQL in einem TypeScript-Monorepo.",
+        "description": "Open-Source-Dashboard zum deutschen Strommarkt auf Basis der SMARD-Daten. Interaktive ECharts-Diagramme für Strompreise und Erzeugung bleiben auch mit einem Jahr 15-Minuten-Daten flüssig, mit Datentabellen als barrierefreie Alternative. Ein KI-Assistent (Gemini, Tool Calling) erklärt einen Tag anhand der Daten des Dashboards. React 19, Express, Prisma und PostgreSQL in einem Turborepo-Monorepo mit gemeinsamen Zod-Schemas und OpenAPI-Dokumentation (Scalar). Barrierefreiheit mit axe getestet, Fehlerberichte über Sentry, Entscheidungen als Architecture Decision Records festgehalten, gehostet auf Vercel, Railway und Neon.",
         "tags": [
           "React",
           "TypeScript",
@@ -219,6 +219,8 @@
           "Express",
           "Prisma",
           "PostgreSQL",
+          "Turborepo",
+          "OpenAPI",
           "Gemini"
         ],
         "title": "Stromblick"
@@ -246,11 +248,13 @@
           "Node.js",
           "Express",
           "Prisma",
+          "OpenAPI (Scalar)",
           "Java Spring Boot",
           "MySQL",
           "PostgreSQL",
           "Gemini API",
           "Docker",
+          "Turborepo",
           "Jenkins",
           "GitHub Actions",
           "Gitea",

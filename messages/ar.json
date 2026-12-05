@@ -211,7 +211,7 @@
         "title": "نظام إدارة قضايا لمكتب محاماة"
       },
       "stromblick": {
-        "description": "لوحة بيانات مفتوحة المصدر لسوق الكهرباء في ألمانيا مبنية على بيانات SMARD المفتوحة. تبقى مخططات ECharts التفاعلية للأسعار والإنتاج سريعة حتى مع بيانات عام كامل بفواصل 15 دقيقة، مع جداول بيانات كبديل يسهّل الوصول. ومساعد ذكاء اصطناعي (Gemini مع استدعاء الأدوات) يشرح يوماً معيناً بالاعتماد على بيانات اللوحة نفسها. React 19 و Express و Prisma و PostgreSQL ضمن مستودع TypeScript أحادي.",
+        "description": "لوحة بيانات مفتوحة المصدر لسوق الكهرباء في ألمانيا مبنية على بيانات SMARD المفتوحة. تبقى مخططات ECharts التفاعلية للأسعار والإنتاج سريعة حتى مع بيانات عام كامل بفواصل 15 دقيقة، مع جداول بيانات كبديل يسهّل الوصول. ومساعد ذكاء اصطناعي (Gemini مع استدعاء الأدوات) يشرح يوماً معيناً بالاعتماد على بيانات اللوحة نفسها. React 19 و Express و Prisma و PostgreSQL ضمن مستودع أحادي (Turborepo) مع مخططات Zod مشتركة وتوثيق OpenAPI عبر Scalar. اختبارات إمكانية الوصول بواسطة axe، وتقارير الأخطاء عبر Sentry، وتوثيق القرارات المعمارية في سجلات قرارات معمارية (ADR)، والاستضافة على Vercel و Railway و Neon.",
         "tags": [
           "React",
           "TypeScript",
@@ -219,6 +219,8 @@
           "Express",
           "Prisma",
           "PostgreSQL",
+          "Turborepo",
+          "OpenAPI",
           "Gemini"
         ],
         "title": "Stromblick"
@@ -246,11 +248,13 @@
           "Node.js",
           "Express",
           "Prisma",
+          "OpenAPI (Scalar)",
           "Java Spring Boot",
           "MySQL",
           "PostgreSQL",
           "Gemini API",
           "Docker",
+          "Turborepo",
           "Jenkins",
           "GitHub Actions",
           "Gitea",
