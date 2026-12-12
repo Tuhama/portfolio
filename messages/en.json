@@ -73,7 +73,7 @@
       },
       "german": {
         "name": "German",
-        "level": "A2 (B1 course in progress, telc B1 exam 11 Dec 2026)"
+        "level": "B1 (telc exam taken 11 Dec 2026, result pending)"
       }
     }
   },
@@ -106,7 +106,7 @@
         "role": "Senior Frontend Developer (Frontend Lead)",
         "company": "BPro ERP · Remote · employee, 36 h/week",
         "period": "02/2021 – 08/2025",
-        "description": "Led the frontend of a 12-module React and TypeScript ERP (150,000 lines) for mid-sized companies in the Gulf region, in Arabic and English with right-to-left layouts. Held alongside the government role until 05/2025.",
+        "description": "Led the frontend of a 12-module React and TypeScript SaaS ERP (150,000 lines) for mid-sized companies in the Gulf region, in Arabic and English with right-to-left layouts. Held alongside the government role until 05/2025.",
         "highlights": [
           "Defined the frontend architecture, coding guidelines, and ESLint rules; final reviewer on all pull requests; mentored four junior developers and interviewed candidates.",
           "Built the finance and payments module screens: chart of accounts, journal entries, tax filing, bank cheques, customer payments, and reconciliation.",
@@ -248,8 +248,10 @@
           "Node.js",
           "Express",
           "Prisma",
+          "REST API design",
           "OpenAPI (Scalar)",
           "Java Spring Boot",
+          "SQL",
           "MySQL",
           "PostgreSQL",
           "Gemini API",
@@ -260,9 +262,10 @@
           "Gitea",
           "CI/CD",
           "Jira",
-          "Confluence",
+          "Confluence (technical documentation)",
           "GitHub Copilot",
-          "Claude Code"
+          "Claude Code",
+          "Cursor"
         ],
         "title": "Backend, DevOps & tools"
       },
@@ -271,6 +274,7 @@
           "React",
           "Next.js",
           "TypeScript",
+          "React Router",
           "Redux Toolkit",
           "RTK Query",
           "TanStack Query",
@@ -279,11 +283,14 @@
           "GraphQL (basics)",
           "Tailwind CSS",
           "Ant Design",
+          "Material UI",
           "ECharts",
           "shadcn/ui",
           "Framer Motion",
           "i18next",
-          "next-intl"
+          "next-intl",
+          "Component architecture",
+          "Performance optimisation"
         ],
         "title": "Frontend"
       },
@@ -293,6 +300,7 @@
           "Microsoft Entra ID",
           "RBAC",
           "OWASP",
+          "XSS and CSRF prevention",
           "Jest",
           "Vitest",
           "Testing Library",
@@ -302,6 +310,7 @@
           "TDD",
           "Microsoft Graph API",
           "Content Security Policy",
+          "Secure Cookies",
           "Security Headers"
         ],
         "title": "Access & quality"
