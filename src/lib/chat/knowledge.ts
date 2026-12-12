@@ -4,7 +4,19 @@ import messages from "../../../messages/en.json";
 import { catalog } from "@/lib/catalog";
 import { SITE } from "@/lib/site";
 
-const CV_PATH = "src/content/cv.md";
+type Sources = {
+  cv: string;
+  projectNotes: string;
+};
+
+function readContent(file: string): Promise<string> {
+  return readFile(join(process.cwd(), "src/content", file), "utf8");
+}
+
+// Git may check the files out with CRLF on Windows.
+function normalize(text: string): string {
+  return text.replace(/\r\n/g, "\n").trim();
+}
 
 function section(title: string, ...blocks: string[]): string {
   return [`## ${title}`, ...blocks].join("\n\n");
@@ -99,16 +111,18 @@ function siteCopy(): string {
  * between requests, because prompt caching matches on the exact prefix: no
  * dates, request data or environment values in here.
  */
-export function buildKnowledge(cv: string): string {
-  // Git may check the file out with CRLF on Windows.
-  const cvText = cv.replace(/\r\n/g, "\n").trim();
-
+export function buildKnowledge({ cv, projectNotes }: Sources): string {
   return [
     `<site_copy>\n${siteCopy()}\n</site_copy>`,
-    `<cv>\n${cvText}\n</cv>`,
+    `<cv>\n${normalize(cv)}\n</cv>`,
+    `<project_notes>\n${normalize(projectNotes)}\n</project_notes>`,
   ].join("\n\n");
 }
 
 export async function loadKnowledge(): Promise<string> {
-  return buildKnowledge(await readFile(join(process.cwd(), CV_PATH), "utf8"));
+  const [cv, projectNotes] = await Promise.all([
+    readContent("cv.md"),
+    readContent("projects.md"),
+  ]);
+  return buildKnowledge({ cv, projectNotes });
 }

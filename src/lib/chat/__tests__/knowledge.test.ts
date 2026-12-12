@@ -5,14 +5,21 @@ import { catalog } from "@/lib/catalog";
 import { buildKnowledge, loadKnowledge } from "@/lib/chat/knowledge";
 import { SITE } from "@/lib/site";
 
-const cv = readFileSync("src/content/cv.md", "utf8");
+const sources = {
+  cv: readFileSync("src/content/cv.md", "utf8"),
+  projectNotes: readFileSync("src/content/projects.md", "utf8"),
+};
+
+function withLf(text: string): string {
+  return text.replace(/\r\n/g, "\n");
+}
 
 function between(text: string, tag: string): string {
   return text.split(`<${tag}>`)[1].split(`</${tag}>`)[0];
 }
 
 describe("chat knowledge", () => {
-  const siteCopy = between(buildKnowledge(cv), "site_copy");
+  const siteCopy = between(buildKnowledge(sources), "site_copy");
 
   it.each(catalog.projects)("includes project $key with its links", ({ key, links }) => {
     const project = messages.Projects.items[key];
@@ -49,10 +56,13 @@ describe("chat knowledge", () => {
     expect(siteCopy).toContain(SITE.github);
   });
 
-  it("loads the full cv from disk", async () => {
-    const cvText = between(await loadKnowledge(), "cv").trim();
-    expect(cvText).toBe(cv.replace(/\r\n/g, "\n").trim());
-    expect(cvText).not.toBe("");
+  it.each([
+    ["cv", sources.cv],
+    ["project_notes", sources.projectNotes],
+  ])("loads the full %s from disk", async (tag, source) => {
+    const text = between(await loadKnowledge(), tag).trim();
+    expect(text).toBe(withLf(source).trim());
+    expect(text).not.toBe("");
   });
 
   it("is byte-identical across calls, so the prompt cache keeps matching", async () => {
@@ -60,7 +70,11 @@ describe("chat knowledge", () => {
   });
 
   it("does not depend on line endings", () => {
-    const lf = cv.replace(/\r\n/g, "\n");
-    expect(buildKnowledge(lf.replace(/\n/g, "\r\n"))).toBe(buildKnowledge(lf));
+    const lf = { cv: withLf(sources.cv), projectNotes: withLf(sources.projectNotes) };
+    const crlf = {
+      cv: lf.cv.replace(/\n/g, "\r\n"),
+      projectNotes: lf.projectNotes.replace(/\n/g, "\r\n"),
+    };
+    expect(buildKnowledge(crlf)).toBe(buildKnowledge(lf));
   });
 });

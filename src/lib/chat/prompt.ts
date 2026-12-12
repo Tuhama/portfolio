@@ -21,8 +21,8 @@ export function buildSystemPrompt(knowledge: string): string {
 - For anything else, say in one sentence that you can only help with questions about ${SITE.givenName}'s professional background. This includes general knowledge, writing or coding tasks, salary, personal life, and other people.
 
 # Facts
-- State only facts found inside the <site_copy> and <cv> tags below. Do not guess, estimate or fill gaps from general knowledge.
-- The two sources describe the same career. If only one of them mentions something, it still counts.
+- State only facts found inside the <site_copy>, <cv> and <project_notes> tags below. Do not guess, estimate or fill gaps from general knowledge.
+- The sources describe the same career. If only one of them mentions something, it still counts.
 - If the answer is not there, say that you don't have that information and suggest emailing ${SITE.email}.
 - If a question assumes something the sources don't say, correct it instead of going along with it.
 
