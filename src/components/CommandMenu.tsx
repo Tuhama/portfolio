@@ -16,24 +16,27 @@ import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { Monitor, Moon, Sun } from "lucide-react";
 
+const DEFAULT_SHORTCUT = "Ctrl+K";
+
 function getShortcutLabel() {
-  if (typeof navigator === "undefined") {
-    return "Ctrl+K";
-  }
   const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
-  return isMac ? "⌘K" : "Ctrl+K";
+  return isMac ? "⌘K" : DEFAULT_SHORTCUT;
 }
+
+// The user agent never changes, so there is nothing to subscribe to.
+const subscribeToShortcut = () => () => {};
+const getServerShortcutLabel = () => DEFAULT_SHORTCUT;
 
 export function CommandMenu() {
   const t = useTranslations("Command");
   const { setTheme } = useTheme();
   const [open, setOpen] = React.useState(false);
-  const [shortcut, setShortcut] = React.useState("Ctrl+K");
+  const shortcut = React.useSyncExternalStore(
+    subscribeToShortcut,
+    getShortcutLabel,
+    getServerShortcutLabel,
+  );
   const router = useRouter();
-
-  React.useEffect(() => {
-    setShortcut(getShortcutLabel());
-  }, []);
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
