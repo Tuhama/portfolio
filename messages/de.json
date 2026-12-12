@@ -73,7 +73,7 @@
       },
       "german": {
         "name": "Deutsch",
-        "level": "A2 (B1-Kurs läuft, telc-B1-Prüfung am 11.12.2026)"
+        "level": "B1 (telc-Prüfung am 11.12.2026 abgelegt, Ergebnis ausstehend)"
       }
     }
   },
@@ -106,7 +106,7 @@
         "role": "Senior Frontend Developer (Frontend Lead)",
         "company": "BPro ERP · Remote · angestellt, 36 Std./Woche",
         "period": "02/2021 – 08/2025",
-        "description": "Frontend-Leitung eines ERP mit 12 Modulen (150.000 Zeilen React und TypeScript) für mittelständische Unternehmen in der Golfregion, auf Arabisch und Englisch mit Rechts-nach-links-Layouts. Bis 05/2025 parallel zur Tätigkeit in der Finanzdirektion.",
+        "description": "Frontend-Leitung eines SaaS-ERP mit 12 Modulen (150.000 Zeilen React und TypeScript) für mittelständische Unternehmen in der Golfregion, auf Arabisch und Englisch mit Rechts-nach-links-Layouts. Bis 05/2025 parallel zur Tätigkeit in der Finanzdirektion.",
         "highlights": [
           "Frontend-Architektur, Coding-Guidelines und ESLint-Regeln festgelegt; finale Prüfung aller Pull Requests; vier Junior-Entwickler betreut und Bewerbungsgespräche geführt.",
           "Die Oberflächen der Module Finanzen und Zahlungen umgesetzt: Kontenplan, Buchungssätze, Steuererklärungen, Bankschecks, Kundenzahlungen und Abstimmung.",
@@ -248,8 +248,10 @@
           "Node.js",
           "Express",
           "Prisma",
+          "REST-API-Design",
           "OpenAPI (Scalar)",
           "Java Spring Boot",
+          "SQL",
           "MySQL",
           "PostgreSQL",
           "Gemini API",
@@ -260,9 +262,10 @@
           "Gitea",
           "CI/CD",
           "Jira",
-          "Confluence",
+          "Confluence (technische Dokumentation)",
           "GitHub Copilot",
-          "Claude Code"
+          "Claude Code",
+          "Cursor"
         ],
         "title": "Backend, DevOps & Tools"
       },
@@ -271,6 +274,7 @@
           "React",
           "Next.js",
           "TypeScript",
+          "React Router",
           "Redux Toolkit",
           "RTK Query",
           "TanStack Query",
@@ -279,11 +283,14 @@
           "GraphQL (Grundkenntnisse)",
           "Tailwind CSS",
           "Ant Design",
+          "Material UI",
           "ECharts",
           "shadcn/ui",
           "Framer Motion",
           "i18next",
-          "next-intl"
+          "next-intl",
+          "Komponentenarchitektur",
+          "Performance-Optimierung"
         ],
         "title": "Frontend"
       },
@@ -293,6 +300,7 @@
           "Microsoft Entra ID",
           "RBAC",
           "OWASP",
+          "XSS- und CSRF-Schutz",
           "Jest",
           "Vitest",
           "Testing Library",
@@ -302,6 +310,7 @@
           "TDD",
           "Microsoft Graph API",
           "Content Security Policy",
+          "Secure Cookies",
           "Security Headers"
         ],
         "title": "Zugriff & Qualität"

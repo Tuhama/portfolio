@@ -21,7 +21,7 @@ describe("Education", () => {
   it("renders each language with its level", () => {
     renderWithIntl(<Education />);
     expect(screen.getByText("German")).toBeDefined();
-    expect(screen.getByText(/A2 \(B1 course in progress, telc B1 exam 11 Dec 2026\)/)).toBeDefined();
+    expect(screen.getByText(/B1 \(telc exam taken 11 Dec 2026, result pending\)/)).toBeDefined();
     expect(screen.getByText(/Native/)).toBeDefined();
   });
 });
