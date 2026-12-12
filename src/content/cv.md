@@ -32,7 +32,7 @@ Client: law firm in Qatar · Remote · part-time
 
 BPro ERP · Remote · employee, 36 h/week, alongside government role until 05/2025
 
-- **Frontend lead** for 4+ years of a 12-module React and TypeScript ERP (150,000 lines; Sales, Inventory, Finance, HR and more) for mid-sized companies in the Gulf region; Arabic and English with right-to-left layouts.
+- **Frontend lead** for 4+ years of a 12-module React and TypeScript SaaS ERP (150,000 lines; Sales, Inventory, Finance, HR and more) for mid-sized companies in the Gulf region; Arabic and English with right-to-left layouts.
 - **Architecture & leadership:** defined the frontend architecture, coding guidelines and ESLint rules; final reviewer on all pull requests; mentored four junior developers and interviewed candidates.
 - **Finance and payments modules:** built the screens for chart of accounts, journal entries, tax filing, bank cheques, customer payments and reconciliation.
 - **Design system:** built page templates and a reusable component library adopted in over half of the 1,300+ module files.
@@ -71,12 +71,12 @@ MIDITEC · Damascus, Syria
 
 ## Skills
 
-- **Frontend:** React, Next.js (SSR/SSG), TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Ant Design, ECharts, design systems, accessibility (WCAG)
+- **Frontend:** React, TypeScript, JavaScript, React Router, Next.js (SSR/SSG), HTML5, CSS3, Material UI, Ant Design, Tailwind CSS, ECharts, component architecture, design systems, performance optimisation, accessibility (WCAG)
 - **State & data:** Redux Toolkit, RTK Query, TanStack Query, Zustand, Zod, REST APIs (OpenAPI), GraphQL (basics), Microsoft Graph API, i18n (i18next, next-intl)
 - **Testing:** Jest, Vitest, Cypress, Playwright, Testing Library, Storybook, TDD
-- **Security:** RBAC, MSAL, Microsoft Entra ID, OWASP, CSP
-- **Backend:** Node.js (Express, Prisma), Java Spring Boot, PostgreSQL, MySQL
-- **Tools & methods:** Git, GitHub Actions, Jenkins, Docker, Vite, Turborepo, Scrum, Jira, Confluence; AI-assisted development (Claude Code, GitHub Copilot, CodeRabbit, MCP); LLM integration (Gemini API, tool calling)
+- **Security:** XSS and CSRF prevention (CSP, secure cookies, security headers), OWASP, RBAC, MSAL, Microsoft Entra ID
+- **Backend:** Node.js (Express, Prisma), REST API design, SQL, Java Spring Boot, PostgreSQL, MySQL
+- **Tools & methods:** Git, GitHub Actions, Jenkins, Docker, Vite, Turborepo, Scrum, Jira, Confluence (technical documentation); AI-assisted development (Claude Code, Cursor, GitHub Copilot, CodeRabbit, MCP); LLM integration (Gemini API, tool calling)
 
 ## Education
 
@@ -101,4 +101,4 @@ Al Baath University, Syria
 
 ## Languages
 
-**Arabic:** native · **English:** C1 (fluent) · **German:** A2 (B1 course in progress, telc B1 exam 11 Dec 2026)
+**Arabic:** native · **English:** C1 (fluent) · **German:** B1 (telc exam taken 11 Dec 2026, result pending)
