@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   outputFileTracingIncludes: {
     "/\\[locale\\]/og": ["./src/assets/fonts/**/*"],
+    "/api/chat": ["./src/content/**/*"],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -28,6 +28,6 @@ export const config = {
   matcher: [
     "/",
     "/(de|en|ar)/:path*",
-    "/((?!_next|_vercel|icon$|apple-icon$|.*\\..*).*)",
+    "/((?!api/|_next|_vercel|icon$|apple-icon$|.*\\..*).*)",
   ],
 };
