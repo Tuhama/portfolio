@@ -106,7 +106,7 @@
         "role": "مطوّرة واجهات أمامية خبيرة (قائدة الواجهة الأمامية)",
         "company": "BPro ERP · عن بُعد · موظفة، 36 ساعة أسبوعياً",
         "period": "02/2021 – 08/2025",
-        "description": "قيادة الواجهة الأمامية لنظام ERP من 12 وحدة (150,000 سطر بـ React و TypeScript) موجّه للشركات المتوسطة في منطقة الخليج، بالعربية والإنجليزية مع دعم الكتابة من اليمين إلى اليسار. بالتوازي مع العمل الحكومي حتى 05/2025.",
+        "description": "قيادة الواجهة الأمامية لنظام ERP بنموذج SaaS من 12 وحدة (150,000 سطر بـ React و TypeScript) موجّه للشركات المتوسطة في منطقة الخليج، بالعربية والإنجليزية مع دعم الكتابة من اليمين إلى اليسار. بالتوازي مع العمل الحكومي حتى 05/2025.",
         "highlights": [
           "وضع معمارية الواجهة الأمامية وإرشادات البرمجة وقواعد ESLint؛ والمراجعة النهائية لجميع طلبات الدمج؛ وتوجيه أربعة مطورين مبتدئين وإجراء مقابلات المرشحين.",
           "بناء شاشات وحدتي المالية والمدفوعات: دليل الحسابات، والقيود اليومية، والإقرارات الضريبية، والشيكات المصرفية، ودفعات العملاء، والتسويات.",
@@ -248,8 +248,10 @@
           "Node.js",
           "Express",
           "Prisma",
+          "تصميم REST API",
           "OpenAPI (Scalar)",
           "Java Spring Boot",
+          "SQL",
           "MySQL",
           "PostgreSQL",
           "Gemini API",
@@ -260,9 +262,10 @@
           "Gitea",
           "CI/CD",
           "Jira",
-          "Confluence",
+          "Confluence (التوثيق التقني)",
           "GitHub Copilot",
-          "Claude Code"
+          "Claude Code",
+          "Cursor"
         ],
         "title": "الخلفية و DevOps والأدوات"
       },
@@ -271,6 +274,7 @@
           "React",
           "Next.js",
           "TypeScript",
+          "React Router",
           "Redux Toolkit",
           "RTK Query",
           "TanStack Query",
@@ -279,11 +283,14 @@
           "GraphQL (أساسيات)",
           "Tailwind CSS",
           "Ant Design",
+          "Material UI",
           "ECharts",
           "shadcn/ui",
           "Framer Motion",
           "i18next",
-          "next-intl"
+          "next-intl",
+          "بنية المكوّنات",
+          "تحسين الأداء"
         ],
         "title": "الواجهة الأمامية"
       },
@@ -293,6 +300,7 @@
           "Microsoft Entra ID",
           "RBAC",
           "OWASP",
+          "الحماية من XSS و CSRF",
           "Jest",
           "Vitest",
           "Testing Library",
@@ -302,6 +310,7 @@
           "TDD",
           "Microsoft Graph API",
           "Content Security Policy",
+          "Secure Cookies",
           "Security Headers"
         ],
         "title": "المصادقة والأمن والجودة"
