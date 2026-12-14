@@ -19,7 +19,7 @@
   "Chat": {
     "title": "Fragen zu Tuhama",
     "open": "Fragen zu Tuhama stellen",
-    "disclaimer": "Die Antworten erstellt eine KI aus Tuhamas Lebenslauf und dieser Website. Sie können Fehler enthalten. Bei wichtigen Fragen schreiben Sie bitte an {email}.",
+    "disclaimer": "Die Antworten erstellt eine KI aus Tuhamas Lebenslauf und dieser Website. Sie können Fehler enthalten. Bei wichtigen Fragen schreiben Sie bitte an {email}. Ihre Fragen werden an Anthropic gesendet. Bitte geben Sie deshalb keine personenbezogenen Daten ein.",
     "suggestions": {
       "bpro": "Was hat Tuhama bei BPro ERP entwickelt?",
       "languages": "Welche Sprachen spricht Tuhama?",

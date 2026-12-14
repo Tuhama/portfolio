@@ -19,7 +19,7 @@
   "Chat": {
     "title": "Ask about Tuhama",
     "open": "Ask about Tuhama",
-    "disclaimer": "Answers are AI-generated from Tuhama's CV and this site and can contain mistakes. For anything important, email {email}.",
+    "disclaimer": "Answers are AI-generated from Tuhama's CV and this site and can contain mistakes. For anything important, email {email}. Your questions are sent to Anthropic, so please don't enter personal data.",
     "suggestions": {
       "bpro": "What did Tuhama build at BPro ERP?",
       "languages": "Which languages does Tuhama speak?",
