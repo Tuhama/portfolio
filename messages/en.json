@@ -290,7 +290,9 @@
           "i18next",
           "next-intl",
           "Component architecture",
-          "Performance optimisation"
+          "Performance optimisation",
+          "Core Web Vitals",
+          "Figma (design-to-code)"
         ],
         "title": "Frontend"
       },

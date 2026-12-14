@@ -71,12 +71,12 @@ MIDITEC · Damascus, Syria
 
 ## Skills
 
-- **Frontend:** React, TypeScript, JavaScript, React Router, Next.js (SSR/SSG), HTML5, CSS3, Material UI, Ant Design, Tailwind CSS, ECharts, component architecture, design systems, performance optimisation, accessibility (WCAG)
+- **Frontend:** React, TypeScript, JavaScript, React Router, Next.js (SSR/SSG), HTML5, CSS3, Material UI, Ant Design, Tailwind CSS, ECharts, component architecture, design systems, performance optimisation, Core Web Vitals (LCP, INP, CLS), accessibility (WCAG)
 - **State & data:** Redux Toolkit, RTK Query, TanStack Query, Zustand, Zod, REST APIs (OpenAPI), GraphQL (basics), Microsoft Graph API, i18n (i18next, next-intl)
 - **Testing:** Jest, Vitest, Cypress, Playwright, Testing Library, Storybook, TDD
 - **Security:** XSS and CSRF prevention (CSP, secure cookies, security headers), OWASP, RBAC, MSAL, Microsoft Entra ID
 - **Backend:** Node.js (Express, Prisma), REST API design, SQL, Java Spring Boot, PostgreSQL, MySQL
-- **Tools & methods:** Git, GitHub Actions, Jenkins, Docker, Vite, Turborepo, Scrum, Jira, Confluence (technical documentation); AI-assisted development (Claude Code, Cursor, GitHub Copilot, CodeRabbit, MCP); LLM integration (Gemini API, tool calling)
+- **Tools & methods:** Figma (design-to-code), Git, GitHub Actions, Jenkins, Docker, Vite, Turborepo, Scrum, Jira, Confluence (technical documentation); AI-assisted development (Claude Code, Cursor, GitHub Copilot, CodeRabbit, MCP); LLM integration (Gemini API, tool calling)
 
 ## Education
 
