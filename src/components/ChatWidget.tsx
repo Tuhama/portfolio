@@ -6,13 +6,16 @@ import { useTranslations } from "next-intl";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
-import { useChatDialog } from "@/components/ChatProvider";
+import {
+  loadChatPanel,
+  preloadChatPanel,
+  useChatDialog,
+} from "@/components/ChatProvider";
 
-// Most visitors never open the chat, so its code loads on first use.
-const ChatPanel = dynamic(
-  () => import("@/components/ChatPanel").then((module) => module.ChatPanel),
-  { ssr: false },
-);
+// Most visitors never open the chat, so its code is not part of the page.
+const ChatPanel = dynamic(() => loadChatPanel().then((module) => module.ChatPanel), {
+  ssr: false,
+});
 
 export function ChatWidget() {
   const t = useTranslations("Chat");
@@ -30,6 +33,9 @@ export function ChatWidget() {
         <Button
           variant="outline"
           className="fixed bottom-4 end-4 z-30 gap-2 print:hidden"
+          // Also covers touch, where it fires as the finger lands, before the click.
+          onPointerEnter={preloadChatPanel}
+          onFocus={preloadChatPanel}
         >
           <MessageCircle aria-hidden className="h-4 w-4" />
           {t("open")}

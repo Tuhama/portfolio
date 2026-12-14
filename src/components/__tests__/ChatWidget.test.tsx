@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChatProvider } from "@/components/ChatProvider";
 import { ChatWidget } from "@/components/ChatWidget";
 import { CommandMenu } from "@/components/CommandMenu";
@@ -41,6 +41,11 @@ async function openChat() {
 }
 
 describe("ChatWidget", () => {
+  // The panel loads on demand. A slow first import must not use up the time of a test.
+  beforeAll(async () => {
+    await import("@/components/ChatPanel");
+  }, 30_000);
+
   beforeEach(() => {
     fetchMock.mockReset();
     vi.stubGlobal("fetch", fetchMock);

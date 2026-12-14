@@ -14,6 +14,16 @@ const ChatDialogContext = React.createContext<ChatDialog>({
   setOpen: () => {},
 });
 
+export const loadChatPanel = () => import("@/components/ChatPanel");
+
+/**
+ * Starts the download when a click is likely. The module loader downloads it
+ * only once. A failure is ignored here, because opening the chat tries again.
+ */
+export function preloadChatPanel() {
+  loadChatPanel().catch(() => {});
+}
+
 /** Shares the open state between the launcher and the command menu. */
 export function ChatProvider({
   enabled,

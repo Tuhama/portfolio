@@ -11,7 +11,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { useChatDialog } from "@/components/ChatProvider";
+import { preloadChatPanel, useChatDialog } from "@/components/ChatProvider";
 import { useTheme } from "next-themes";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -95,6 +95,7 @@ export function CommandMenu() {
             </CommandItem>
             {chat.enabled && (
               <CommandItem
+                onPointerEnter={preloadChatPanel}
                 onSelect={() => {
                   setOpen(false);
                   chat.setOpen(true);
