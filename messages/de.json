@@ -16,6 +16,29 @@
     "success": "Bestanden",
     "unknown": "Nicht verfügbar"
   },
+  "Chat": {
+    "title": "Fragen zu Tuhama",
+    "open": "Fragen zu Tuhama stellen",
+    "disclaimer": "Die Antworten erstellt eine KI aus Tuhamas Lebenslauf und dieser Website. Sie können Fehler enthalten. Bei wichtigen Fragen schreiben Sie bitte an {email}.",
+    "suggestions": {
+      "bpro": "Was hat Tuhama bei BPro ERP entwickelt?",
+      "languages": "Welche Sprachen spricht Tuhama?",
+      "relocation": "Ist Tuhama offen für einen Umzug?"
+    },
+    "placeholder": "Stellen Sie eine Frage...",
+    "send": "Senden",
+    "stop": "Stoppen",
+    "thinking": "Antwort wird geschrieben...",
+    "you": "Sie",
+    "assistant": "Assistent",
+    "limit": "Sie haben die maximale Anzahl an Fragen für diesen Chat erreicht. Starten Sie einen neuen Chat oder schreiben Sie an {email}.",
+    "restart": "Neuer Chat",
+    "errors": {
+      "rate_limited": "Zu viele Fragen auf einmal. Bitte warten Sie eine Minute und versuchen Sie es erneut.",
+      "refused": "Das kann ich nicht beantworten. Bitte stellen Sie eine andere Frage.",
+      "unavailable": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie an {email}."
+    }
+  },
   "Command": {
     "empty": "Keine Ergebnisse gefunden.",
     "groups": {
@@ -24,6 +47,7 @@
     },
     "hint": "Drücken Sie <shortcut></shortcut> zum Suchen",
     "items": {
+      "chat": "Fragen zu Tuhama",
       "contact": "Kontakt",
       "dark": "Dunkelmodus",
       "experience": "Erfahrung",
