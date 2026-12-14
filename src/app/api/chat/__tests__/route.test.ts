@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { APICallError, simulateReadableStream } from "ai";
+import { APICallError, simulateReadableStream, StreamProviderError } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CHAT_LIMITS } from "@/lib/chat/limits";
@@ -12,6 +12,10 @@ type FinishPart = Extract<StreamPart, { type: "finish" }>;
 const provider = vi.hoisted(() => ({ anthropic: vi.fn() }));
 vi.mock("@ai-sdk/anthropic", () => provider);
 
+// Real implementation, wrapped so one test can make it fail.
+vi.mock("@/lib/chat/knowledge", { spy: true });
+
+import { loadKnowledge } from "@/lib/chat/knowledge";
 import { POST } from "@/app/api/chat/route";
 
 function finish(reason: FinishPart["finishReason"]["unified"]): StreamPart {
@@ -84,6 +88,23 @@ describe("POST /api/chat", () => {
     expect(provider.anthropic).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["EXAMPLE.TEST", "https://example.test"],
+    ["example.test:443", "https://example.test"],
+    ["localhost:3000", "http://localhost:3000"],
+  ])("accepts host %s from origin %s", async (host, origin) => {
+    const response = await send({ locale: "en", messages: [question] }, { host, origin });
+    expect(response.status).toBe(200);
+  });
+
+  it("returns 403 for another port on the same host", async () => {
+    const response = await send(
+      { locale: "en", messages: [question] },
+      { host: "localhost:3000", origin: "http://localhost:4000" },
+    );
+    expect(response.status).toBe(403);
+  });
+
   const tooLong = "x".repeat(CHAT_LIMITS.maxMessageLength + 1);
   const tooManyTurns = Array.from({ length: CHAT_LIMITS.maxTurns + 1 }, () => question);
 
@@ -107,11 +128,46 @@ describe("POST /api/chat", () => {
         ],
       },
     ],
+    [
+      "consecutive replies that are oversized together",
+      {
+        locale: "en",
+        messages: [
+          question,
+          message("assistant", "x".repeat(3000)),
+          message("assistant", "x".repeat(3000)),
+          question,
+        ],
+      },
+    ],
   ])("returns 400 for %s", async (_name, body) => {
     const response = await send(body);
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({ error: "invalid_request" });
     expect(provider.anthropic).not.toHaveBeenCalled();
+  });
+
+  it("counts the reply limit per answer, not per conversation", async () => {
+    const reply = message("assistant", "x".repeat(3000));
+    const response = await send({
+      locale: "en",
+      messages: [question, reply, question, reply, question],
+    });
+    expect(response.status).toBe(200);
+  });
+
+  it("returns 500 when the knowledge files can't be read", async () => {
+    vi.mocked(loadKnowledge).mockRejectedValueOnce(
+      Object.assign(new Error("ENOENT: no such file"), { code: "ENOENT" }),
+    );
+    const response = await send({ locale: "en", messages: [question] });
+    expect(response.status).toBe(500);
+    expect(await response.json()).toEqual({ error: "unavailable" });
+    expect(provider.anthropic).not.toHaveBeenCalled();
+    expect(console.error).toHaveBeenCalledWith(
+      "[chat] request failed",
+      expect.objectContaining({ code: "ENOENT" }),
+    );
   });
 
   it("streams the reply", async () => {
@@ -194,5 +250,23 @@ describe("POST /api/chat", () => {
     expect(body).toContain(`"errorText":"${code}"`);
     expect(body).not.toContain("secret detail");
     expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toMatch(/secret|React/);
+  });
+
+  it.each([
+    [429, "rate_limited"],
+    [529, "unavailable"],
+  ])("reports a %i after the reply has started", async (statusCode, code) => {
+    mockModel([
+      ...text("She has").slice(0, 2),
+      {
+        type: "error",
+        error: new StreamProviderError({ message: "secret detail", statusCode }),
+      },
+      finish("error"),
+    ]);
+    const body = await (await send({ locale: "en", messages: [question] })).text();
+    expect(body).toContain('"delta":"She has"');
+    expect(body).toContain(`"errorText":"${code}"`);
+    expect(body).not.toContain("secret detail");
   });
 });

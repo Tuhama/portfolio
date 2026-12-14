@@ -39,6 +39,7 @@ export function parseChatRequest(body: unknown): ChatRequest | null {
 
   const messages: ModelMessage[] = [];
   let turns = 0;
+  let replyLength = 0;
 
   for (const message of body.messages) {
     if (!isRecord(message)) return null;
@@ -48,11 +49,14 @@ export function parseChatRequest(body: unknown): ChatRequest | null {
 
     if (message.role === "user") {
       turns += 1;
+      replyLength = 0;
       if (!content || content.length > CHAT_LIMITS.maxMessageLength) return null;
       if (turns > CHAT_LIMITS.maxTurns) return null;
       messages.push({ role: "user", content });
     } else if (message.role === "assistant") {
-      if (content.length > CHAT_LIMITS.maxReplyLength) return null;
+      // The provider joins consecutive replies into one, so they share the limit.
+      replyLength += content.length;
+      if (replyLength > CHAT_LIMITS.maxReplyLength) return null;
       // A reply that failed before its first word is empty, and the API rejects empty text.
       if (content) messages.push({ role: "assistant", content });
     } else {

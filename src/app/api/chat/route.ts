@@ -3,6 +3,7 @@ import {
   APICallError,
   createUIMessageStreamResponse,
   RetryError,
+  StreamProviderError,
   streamText,
   type TextStreamPart,
   type ToolSet,
@@ -27,19 +28,28 @@ function errorResponse(status: number, error: ChatErrorCode): Response {
 }
 
 function isSameOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin || !URL.canParse(origin)) return false;
-  return new URL(origin).host === request.headers.get("host");
+  const origin = URL.parse(request.headers.get("origin") ?? "");
+  if (!origin) return false;
+  // Parse the Host header too, so letter case and a default port don't matter.
+  const self = URL.parse(`${origin.protocol}//${request.headers.get("host")}`);
+  return origin.host === self?.host;
 }
 
 function rootCause(error: unknown): unknown {
   return RetryError.isInstance(error) ? error.lastError : error;
 }
 
+/** Errors before the stream starts and errors inside it have different types. */
+function statusOf(cause: unknown): number | undefined {
+  return APICallError.isInstance(cause) || StreamProviderError.isInstance(cause)
+    ? cause.statusCode
+    : undefined;
+}
+
 function toErrorCode(error: unknown): ChatErrorCode {
   const cause = rootCause(error);
   if (cause instanceof ChatError) return cause.code;
-  if (APICallError.isInstance(cause) && cause.statusCode === 429) return "rate_limited";
+  if (statusOf(cause) === 429) return "rate_limited";
   return "unavailable";
 }
 
@@ -48,7 +58,8 @@ function logError(error: unknown): void {
   const cause = rootCause(error);
   console.error("[chat] request failed", {
     name: cause instanceof Error ? cause.name : typeof cause,
-    status: APICallError.isInstance(cause) ? cause.statusCode : undefined,
+    status: statusOf(cause),
+    code: cause instanceof Error && "code" in cause ? cause.code : undefined,
   });
 }
 
@@ -81,12 +92,20 @@ export async function POST(request: Request): Promise<Response> {
   const chat = parseChatRequest(await request.json().catch(() => null));
   if (!chat) return errorResponse(400, "invalid_request");
 
+  let knowledge: string;
+  try {
+    knowledge = await loadKnowledge();
+  } catch (error) {
+    logError(error);
+    return errorResponse(500, "unavailable");
+  }
+
   const result = streamText({
     model: anthropic("claude-haiku-5-5"),
     instructions: [
       {
         role: "system",
-        content: buildSystemPrompt(await loadKnowledge()),
+        content: buildSystemPrompt(knowledge),
         providerOptions: { anthropic: { cacheControl: { type: "ephemeral" } } },
       },
       { role: "system", content: localePrompt(chat.locale) },
