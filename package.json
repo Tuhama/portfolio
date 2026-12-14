@@ -9,6 +9,7 @@
     "lint": "eslint",
     "arch:check": "depcruise src --config .dependency-cruiser.cjs",
     "arch:graph": "node scripts/dependency-graph.mjs",
+    "chat:check": "node scripts/chat-check.mjs",
     "test:unit": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
