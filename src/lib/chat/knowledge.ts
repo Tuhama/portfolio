@@ -101,6 +101,7 @@ function siteCopy(): string {
         `${messages.Contact.email}: ${SITE.email}`,
         `${messages.Contact.linkedin}: ${SITE.linkedin}`,
         `${messages.Contact.github}: ${SITE.github}`,
+        `CV (PDF): ${SITE.cvHref}`,
       ]),
     ),
   ].join("\n\n");

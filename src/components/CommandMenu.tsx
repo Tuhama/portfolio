@@ -11,6 +11,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
+import { useChatDialog } from "@/components/ChatProvider";
 import { useTheme } from "next-themes";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -30,6 +31,7 @@ const getServerShortcutLabel = () => DEFAULT_SHORTCUT;
 export function CommandMenu() {
   const t = useTranslations("Command");
   const { setTheme } = useTheme();
+  const chat = useChatDialog();
   const [open, setOpen] = React.useState(false);
   const shortcut = React.useSyncExternalStore(
     subscribeToShortcut,
@@ -91,6 +93,16 @@ export function CommandMenu() {
             <CommandItem onSelect={() => goTo("/#contact")}>
               <span>{t("items.contact")}</span>
             </CommandItem>
+            {chat.enabled && (
+              <CommandItem
+                onSelect={() => {
+                  setOpen(false);
+                  chat.setOpen(true);
+                }}
+              >
+                <span>{t("items.chat")}</span>
+              </CommandItem>
+            )}
           </CommandGroup>
           <CommandSeparator />
           <CommandGroup heading={t("groups.theme")}>

@@ -13,7 +13,8 @@ export function Footer() {
 
   return (
     <footer className="w-full border-t border-border bg-background">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-12 sm:px-6 lg:px-8">
+      {/* The bottom padding keeps the chat launcher off the last row. */}
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pb-20 pt-12 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="space-y-2">
             <p className="text-lg text-foreground">{SITE.brand}</p>

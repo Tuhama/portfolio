@@ -33,6 +33,7 @@
     "assistant": "Assistant",
     "limit": "You've reached the question limit for this chat. Start a new one or email {email}.",
     "restart": "New chat",
+    "retry": "Try again",
     "errors": {
       "rate_limited": "Too many questions at once. Please wait a minute and try again.",
       "refused": "I can't answer that. Please try a different question.",
