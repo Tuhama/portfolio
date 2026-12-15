@@ -9,5 +9,6 @@ Short notes on decisions that shaped the code, with the options we weighed and w
 | [0003](0003-chat-stores-nothing.md)                  | The chat stores nothing on the server             | Accepted |
 | [0004](0004-chat-cost-and-abuse-protection.md)       | The chat limits cost and abuse in layers          | Accepted |
 | [0005](0005-chat-uses-an-api-key.md)                 | The chat uses an API key, not identity federation | Accepted |
+| [0006](0006-chat-uses-haiku-at-low-effort.md)        | The chat uses Claude Haiku 5.5 at low effort      | Accepted |
 
 To add a record, copy the headings of an existing one and take the next number.
