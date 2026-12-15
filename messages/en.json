@@ -16,6 +16,30 @@
     "success": "Passing",
     "unknown": "Unavailable"
   },
+  "Chat": {
+    "title": "Ask about Tuhama",
+    "open": "Ask about Tuhama",
+    "disclaimer": "Answers are AI-generated from Tuhama's CV and this site and can contain mistakes. For anything important, email {email}. Your questions are sent to Anthropic, so please don't enter personal data.",
+    "suggestions": {
+      "bpro": "What did Tuhama build at BPro ERP?",
+      "languages": "Which languages does Tuhama speak?",
+      "relocation": "Is Tuhama open to relocating?"
+    },
+    "placeholder": "Ask a question...",
+    "send": "Send",
+    "stop": "Stop",
+    "thinking": "Writing an answer...",
+    "you": "You",
+    "assistant": "Assistant",
+    "limit": "You've reached the question limit for this chat. Start a new one or email {email}.",
+    "restart": "New chat",
+    "retry": "Try again",
+    "errors": {
+      "rate_limited": "Too many questions at once. Please wait a minute and try again.",
+      "refused": "I can't answer that. Please try a different question.",
+      "unavailable": "Something went wrong. Please try again or email {email}."
+    }
+  },
   "Command": {
     "empty": "No results found.",
     "groups": {
@@ -24,6 +48,7 @@
     },
     "hint": "Press <shortcut></shortcut> to search",
     "items": {
+      "chat": "Ask about Tuhama",
       "contact": "Contact",
       "dark": "Dark Mode",
       "experience": "Experience",
@@ -290,7 +315,9 @@
           "i18next",
           "next-intl",
           "Component architecture",
-          "Performance optimisation"
+          "Performance optimisation",
+          "Core Web Vitals",
+          "Figma (design-to-code)"
         ],
         "title": "Frontend"
       },

@@ -34,8 +34,24 @@ Open [http://localhost:3000](http://localhost:3000). Arabic is at `/ar` and Germ
 | `pnpm test:unit` | Run unit tests once |
 | `pnpm test:watch` | Run unit tests in watch mode |
 | `pnpm test:coverage` | Run unit tests with coverage |
+| `pnpm chat:check` | Ask a running chat about 20 test questions (calls the real model) |
 | `pnpm arch:check` | Check import boundaries with dependency-cruiser |
 | `pnpm arch:graph` | Render the import graph to `public/architecture/dependency-graph.svg` |
+
+## Chatbot
+
+"Ask about Tuhama" answers visitors' questions from the site copy, the CV and `src/content/projects.md`. It is off by default. To turn it on, set these in `.env.local` or in the Vercel project settings:
+
+| Variable | Value |
+| --- | --- |
+| `CHAT_ENABLED` | `true` |
+| `ANTHROPIC_API_KEY` | A key from the Claude Console, from a workspace with a spend limit |
+
+After changing the prompt, the model or the content, start the site and run `pnpm chat:check`, then read the answers. Pass a URL to check a deployment.
+
+Before turning it on in production, add a Vercel Firewall rule that limits `/api/chat` to 10 requests per minute for each IP address. The app itself has no limit per visitor.
+
+Why the chat is built this way: [docs/adr](docs/adr/README.md).
 
 ## Site URL
 

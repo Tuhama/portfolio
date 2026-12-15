@@ -4,6 +4,9 @@ export const SITE = {
   name: "Tuhama Qlyshi",
   givenName: "Tuhama",
   familyName: "Qlyshi",
+  /** How she writes her name in Arabic. */
+  nameArabic: "تهامة قليشة",
+  givenNameArabic: "تهامة",
   brand: "Tuhama Qlyshi",
   email: "tuhama.gh.qlyshi@gmail.com",
   github: "https://github.com/Tuhama",

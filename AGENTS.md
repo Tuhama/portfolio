@@ -8,6 +8,8 @@ Personal site for Tuhama Qlyshi. One page per locale: English at `/`, Arabic at 
 - Do not hardcode names, job titles, project blurbs, or nav labels in components.
 - Identity and external URLs (`name`, email, GitHub, LinkedIn, CV) live in `src/lib/site.ts`.
 - Which projects, roles, skill groups, degrees, and languages exist, plus project images and links, lives in `src/lib/catalog.ts`. A new message key under `Projects.items`, `Experience.items`, `Skills.groups`, `Education.degrees`, or `Education.languages` must be added to that catalog. The `complete()` helper fails the typecheck when a key is missing.
+- `src/content/cv.md` is a plain-text copy of the CV PDF in `public/assets/docs`, used by the chatbot. When the PDF changes, update `cv.md` in the same PR. Copy the wording exactly and keep the link targets.
+- `src/content/projects.md` holds extra project facts for the chatbot, taken from the project READMEs and decision records on GitHub. Add only facts those sources state, and leave out details that change often, such as versions and model names.
 - Do not invent biography, employers, or projects. Edit only copy the user supplied.
 
 ## i18n and layout

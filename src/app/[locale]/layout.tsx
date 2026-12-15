@@ -6,6 +6,8 @@ import { Inter, Noto_Sans_Arabic, Source_Serif_4 } from "next/font/google";
 import "@/app/globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ChatProvider } from "@/components/ChatProvider";
+import { ChatWidget } from "@/components/ChatWidget";
 import { CommandMenu } from "@/components/CommandMenu";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Metadata, Viewport } from "next";
@@ -116,9 +118,12 @@ export default async function LocaleLayout({
             <a href="#main" className="skip-link">
               {tA11y("skip")}
             </a>
-            <Header actions={<CommandMenu />} />
-            {children}
-            <Footer />
+            <ChatProvider enabled={process.env.CHAT_ENABLED === "true"}>
+              <Header actions={<CommandMenu />} />
+              {children}
+              <Footer />
+              <ChatWidget />
+            </ChatProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

@@ -11,29 +11,34 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
+import { preloadChatPanel, useChatDialog } from "@/components/ChatProvider";
 import { useTheme } from "next-themes";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { Monitor, Moon, Sun } from "lucide-react";
 
+const DEFAULT_SHORTCUT = "Ctrl+K";
+
 function getShortcutLabel() {
-  if (typeof navigator === "undefined") {
-    return "Ctrl+K";
-  }
   const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
-  return isMac ? "⌘K" : "Ctrl+K";
+  return isMac ? "⌘K" : DEFAULT_SHORTCUT;
 }
+
+// The user agent never changes, so there is nothing to subscribe to.
+const subscribeToShortcut = () => () => {};
+const getServerShortcutLabel = () => DEFAULT_SHORTCUT;
 
 export function CommandMenu() {
   const t = useTranslations("Command");
   const { setTheme } = useTheme();
+  const chat = useChatDialog();
   const [open, setOpen] = React.useState(false);
-  const [shortcut, setShortcut] = React.useState("Ctrl+K");
+  const shortcut = React.useSyncExternalStore(
+    subscribeToShortcut,
+    getShortcutLabel,
+    getServerShortcutLabel,
+  );
   const router = useRouter();
-
-  React.useEffect(() => {
-    setShortcut(getShortcutLabel());
-  }, []);
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -88,6 +93,17 @@ export function CommandMenu() {
             <CommandItem onSelect={() => goTo("/#contact")}>
               <span>{t("items.contact")}</span>
             </CommandItem>
+            {chat.enabled && (
+              <CommandItem
+                onPointerEnter={preloadChatPanel}
+                onSelect={() => {
+                  setOpen(false);
+                  chat.setOpen(true);
+                }}
+              >
+                <span>{t("items.chat")}</span>
+              </CommandItem>
+            )}
           </CommandGroup>
           <CommandSeparator />
           <CommandGroup heading={t("groups.theme")}>
