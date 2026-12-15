@@ -51,6 +51,8 @@ After changing the prompt, the model or the content, start the site and run `pnp
 
 Before turning it on in production, add a Vercel Firewall rule that limits `/api/chat` to 10 requests per minute for each IP address. The app itself has no limit per visitor.
 
+Why the chat is built this way: [docs/adr](docs/adr/README.md).
+
 ## Site URL
 
 Canonical links default to `https://tuhama.vercel.app`. Set `NEXT_PUBLIC_SITE_URL` to override that (for example in a preview). On Vercel production, `VERCEL_PROJECT_PRODUCTION_URL` is used when the public URL is unset.
