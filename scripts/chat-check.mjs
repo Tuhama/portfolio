@@ -92,7 +92,7 @@ function warnings(locale, reply, needsEmail) {
   return [
     needsEmail && !EMAIL.test(reply) && "no email address",
     (locale === "ar") !== /[\u0600-\u06ff]{3}/.test(reply) && "wrong language?",
-    /\*\*|^#+ |^```/m.test(reply) && "contains Markdown",
+    /\*\*|^#+ |^```|^[-*] /m.test(reply) && "contains Markdown",
     reply.split(/\s+/).length > 150 && "long answer",
   ].filter(Boolean);
 }

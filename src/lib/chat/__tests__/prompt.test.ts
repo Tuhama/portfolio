@@ -17,4 +17,10 @@ describe("chat prompt", () => {
   ])("asks for replies in the language of %s", (locale, language) => {
     expect(localePrompt(locale)).toContain(`Reply in ${language}`);
   });
+
+  it("gives the Arabic spelling of her name only to Arabic replies", () => {
+    expect(localePrompt(Locale.Arabic)).toContain(SITE.nameArabic);
+    expect(localePrompt(Locale.English)).not.toContain(SITE.nameArabic);
+    expect(buildSystemPrompt("")).not.toContain(SITE.nameArabic);
+  });
 });
