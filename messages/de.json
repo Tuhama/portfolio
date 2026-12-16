@@ -37,7 +37,8 @@
     "errors": {
       "rate_limited": "Zu viele Fragen auf einmal. Bitte warten Sie eine Minute und versuchen Sie es erneut.",
       "refused": "Das kann ich nicht beantworten. Bitte stellen Sie eine andere Frage.",
-      "unavailable": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie an {email}."
+      "unavailable": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie an {email}.",
+      "load": "Der Chat konnte nicht geladen werden. Bitte laden Sie die Seite neu oder schreiben Sie an {email}."
     }
   },
   "Command": {

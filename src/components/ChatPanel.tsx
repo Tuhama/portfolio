@@ -4,18 +4,17 @@ import * as React from "react";
 import { useChat } from "@ai-sdk/react";
 import { APICallError, DefaultChatTransport, isTextUIPart, type UIMessage } from "ai";
 import { useLocale, useTranslations } from "next-intl";
-import { Send, Square } from "lucide-react";
+import { Send, Sparkles, Square } from "lucide-react";
+import { ChatLinkedText } from "@/components/ChatLinkedText";
 import { Button } from "@/components/ui/button";
 import {
   DialogContent,
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { textLinkClass } from "@/components/ui/text-link";
 import { Textarea } from "@/components/ui/textarea";
 import type { ChatErrorCode } from "@/lib/chat/errors";
 import { CHAT_LIMITS } from "@/lib/chat/limits";
-import { splitLinks } from "@/lib/chat/links";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -37,27 +36,6 @@ function textOf(message: UIMessage | undefined): string {
   return message?.parts.filter(isTextUIPart).map((part) => part.text).join("") ?? "";
 }
 
-function LinkedText({ text }: { text: string }) {
-  return splitLinks(text).map(({ text: label, href }, index) =>
-    href ? (
-      <a
-        key={index}
-        href={href}
-        dir="ltr"
-        className={textLinkClass}
-        {...(!href.startsWith("mailto:") && {
-          target: "_blank",
-          rel: "noopener noreferrer",
-        })}
-      >
-        {label}
-      </a>
-    ) : (
-      label
-    ),
-  );
-}
-
 export function ChatPanel() {
   const t = useTranslations("Chat");
   const tA11y = useTranslations("A11y");
@@ -65,6 +43,9 @@ export function ChatPanel() {
   const [input, setInput] = React.useState("");
   const inputRef = React.useRef<HTMLTextAreaElement>(null);
   const logRef = React.useRef<HTMLDivElement>(null);
+  const formRef = React.useRef<HTMLFormElement>(null);
+  const restartRef = React.useRef<HTMLButtonElement>(null);
+  const focusInputOnReset = React.useRef(false);
   const [transport] = React.useState(
     () => new DefaultChatTransport({ api: "/api/chat", body: { locale } }),
   );
@@ -77,6 +58,23 @@ export function ChatPanel() {
   const isAtLimit = questions >= CHAT_LIMITS.maxTurns;
   const lastMessage = messages.at(-1);
   const lastReply = lastMessage?.role === "assistant" ? textOf(lastMessage) : "";
+  const showsLimit = isAtLimit && !isBusy;
+
+  // The field is disabled at the limit, so a keyboard user would be left on a dead control.
+  React.useEffect(() => {
+    if (!showsLimit) return;
+    const active = document.activeElement;
+    if (!active || active === document.body || formRef.current?.contains(active)) {
+      restartRef.current?.focus();
+    }
+  }, [showsLimit]);
+
+  // A disabled field cannot take focus, so wait until the reset has enabled it again.
+  React.useEffect(() => {
+    if (isAtLimit || !focusInputOnReset.current) return;
+    focusInputOnReset.current = false;
+    inputRef.current?.focus();
+  }, [isAtLimit]);
 
   const ask = (question: string) => {
     const text = question.trim();
@@ -88,9 +86,9 @@ export function ChatPanel() {
   };
 
   const restart = () => {
+    focusInputOnReset.current = true;
     setMessages([]);
     clearError();
-    inputRef.current?.focus();
   };
 
   return (
@@ -101,13 +99,16 @@ export function ChatPanel() {
         // On a touch screen the keyboard would cover the suggested questions.
         if (!window.matchMedia("(pointer: fine)").matches) return;
         event.preventDefault();
-        inputRef.current?.focus();
+        (isAtLimit ? restartRef : inputRef).current?.focus();
       }}
     >
       <div className="space-y-2 border-b border-border p-4 pe-12 text-start">
-        <DialogTitle>{t("title")}</DialogTitle>
+        <DialogTitle className="flex items-center gap-2">
+          <Sparkles aria-hidden className="h-4 w-4 shrink-0" />
+          {t("title")}
+        </DialogTitle>
         <DialogDescription className="text-xs">
-          <LinkedText text={t("disclaimer", { email: SITE.email })} />
+          <ChatLinkedText text={t("disclaimer", { email: SITE.email })} />
         </DialogDescription>
       </div>
 
@@ -150,7 +151,7 @@ export function ChatPanel() {
               >
                 <span className="sr-only">{t(isVisitor ? "you" : "assistant")}: </span>
                 <div dir="auto">
-                  {isVisitor ? text : <LinkedText text={text} />}
+                  {isVisitor ? text : <ChatLinkedText text={text} />}
                 </div>
               </div>
             );
@@ -163,7 +164,7 @@ export function ChatPanel() {
           {visibleError && (
             <div role="alert" className="space-y-2 border-s-2 border-destructive ps-3">
               <p>
-                <LinkedText text={t(`errors.${visibleError}`, { email: SITE.email })} />
+                <ChatLinkedText text={t(`errors.${visibleError}`, { email: SITE.email })} />
               </p>
               {visibleError !== "refused" && (
                 <Button variant="outline" size="sm" onClick={() => void regenerate()}>
@@ -172,12 +173,12 @@ export function ChatPanel() {
               )}
             </div>
           )}
-          {isAtLimit && !isBusy && (
+          {showsLimit && (
             <div className="space-y-2 border-t border-border pt-4">
               <p>
-                <LinkedText text={t("limit", { email: SITE.email })} />
+                <ChatLinkedText text={t("limit", { email: SITE.email })} />
               </p>
-              <Button variant="outline" size="sm" onClick={restart}>
+              <Button ref={restartRef} variant="outline" size="sm" onClick={restart}>
                 {t("restart")}
               </Button>
             </div>
@@ -185,12 +186,16 @@ export function ChatPanel() {
         </div>
       </div>
 
-      {/* Announces each reply once, when it is complete, instead of every word. */}
+      {/* Announces each reply once, when it is complete, instead of every word, and then the limit. */}
       <p role="status" className="sr-only">
-        {isBusy ? t("thinking") : !error && lastReply}
+        {isBusy
+          ? t("thinking")
+          : !error &&
+            [lastReply, showsLimit && t("limit", { email: SITE.email })].filter(Boolean).join(" ")}
       </p>
 
       <form
+        ref={formRef}
         className="flex items-end gap-2 border-t border-border p-4"
         onSubmit={(event) => {
           event.preventDefault();

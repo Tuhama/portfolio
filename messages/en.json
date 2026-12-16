@@ -37,7 +37,8 @@
     "errors": {
       "rate_limited": "Too many questions at once. Please wait a minute and try again.",
       "refused": "I can't answer that. Please try a different question.",
-      "unavailable": "Something went wrong. Please try again or email {email}."
+      "unavailable": "Something went wrong. Please try again or email {email}.",
+      "load": "The chat could not load. Please reload the page or email {email}."
     }
   },
   "Command": {
