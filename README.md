@@ -47,6 +47,8 @@ Open [http://localhost:3000](http://localhost:3000). Arabic is at `/ar` and Germ
 | `CHAT_ENABLED` | `true` |
 | `ANTHROPIC_API_KEY` | A key from the Claude Console, from a workspace with a spend limit |
 
+Vercel reads these when it builds a deployment. After adding or changing `ANTHROPIC_API_KEY` (or `CHAT_ENABLED`) in the Vercel project settings, redeploy production by re-running the "Enterprise Quality Gate & Deploy" workflow in GitHub Actions. The running site keeps the old values until then.
+
 After changing the prompt, the model or the content, start the site and run `pnpm chat:check`, then read the answers. Pass a URL to check a deployment.
 
 Before turning it on in production, add a Vercel Firewall rule that limits `/api/chat` to 10 requests per minute for each IP address. The app itself has no limit per visitor.
