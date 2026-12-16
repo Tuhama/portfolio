@@ -3,7 +3,7 @@
 import * as React from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { MessageCircle } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { ChatErrorBoundary } from "@/components/ChatErrorBoundary";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
@@ -38,7 +38,7 @@ export function ChatWidget() {
           onPointerEnter={preloadChatPanel}
           onFocus={preloadChatPanel}
         >
-          <MessageCircle aria-hidden className="h-4 w-4" />
+          <Sparkles aria-hidden className="h-4 w-4" />
           {t("open")}
         </Button>
       </DialogTrigger>

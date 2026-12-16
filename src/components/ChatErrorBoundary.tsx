@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
+import { Sparkles } from "lucide-react";
 import { ChatLinkedText } from "@/components/ChatLinkedText";
 import { DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SITE } from "@/lib/site";
@@ -13,7 +14,10 @@ function ChatFallback() {
 
   return (
     <DialogContent closeLabel={tA11y("close")} className="text-start">
-      <DialogTitle className="pe-8">{t("title")}</DialogTitle>
+      <DialogTitle className="flex items-center gap-2 pe-8">
+        <Sparkles aria-hidden className="h-4 w-4 shrink-0" />
+        {t("title")}
+      </DialogTitle>
       <DialogDescription>
         <ChatLinkedText text={t("errors.load", { email: SITE.email })} />
       </DialogDescription>

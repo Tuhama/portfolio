@@ -4,7 +4,7 @@ import * as React from "react";
 import { useChat } from "@ai-sdk/react";
 import { APICallError, DefaultChatTransport, isTextUIPart, type UIMessage } from "ai";
 import { useLocale, useTranslations } from "next-intl";
-import { Send, Square } from "lucide-react";
+import { Send, Sparkles, Square } from "lucide-react";
 import { ChatLinkedText } from "@/components/ChatLinkedText";
 import { Button } from "@/components/ui/button";
 import {
@@ -103,7 +103,10 @@ export function ChatPanel() {
       }}
     >
       <div className="space-y-2 border-b border-border p-4 pe-12 text-start">
-        <DialogTitle>{t("title")}</DialogTitle>
+        <DialogTitle className="flex items-center gap-2">
+          <Sparkles aria-hidden className="h-4 w-4 shrink-0" />
+          {t("title")}
+        </DialogTitle>
         <DialogDescription className="text-xs">
           <ChatLinkedText text={t("disclaimer", { email: SITE.email })} />
         </DialogDescription>
