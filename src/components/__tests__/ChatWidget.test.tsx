@@ -4,6 +4,7 @@ import { ChatProvider } from "@/components/ChatProvider";
 import { ChatWidget } from "@/components/ChatWidget";
 import { CommandMenu } from "@/components/CommandMenu";
 import { CHAT_LIMITS } from "@/lib/chat/limits";
+import { SITE } from "@/lib/site";
 import { renderWithIntl } from "@/test/render";
 import messages from "../../../messages/en.json";
 
@@ -178,11 +179,39 @@ describe("ChatWidget", () => {
     }
 
     expect(field).toBeDisabled();
-    fireEvent.click(await dialog.findByRole("button", { name: copy.restart }));
+    const restart = await dialog.findByRole("button", { name: copy.restart });
+    await waitFor(() => expect(restart).toHaveFocus());
+    const limitText = copy.limit.replace("{email}", SITE.email);
+    expect(dialog.getByRole("status")).toHaveTextContent(`Answer. ${limitText}`);
+
+    fireEvent.click(restart);
     expect(
       await dialog.findByRole("button", { name: copy.suggestions.bpro }),
     ).toBeInTheDocument();
     expect(field).toBeEnabled();
+    await waitFor(() => expect(field).toHaveFocus());
+  });
+
+  it("focuses the new chat button when it opens at the limit", async () => {
+    fetchMock.mockImplementation(async () => reply("Answer."));
+    const dialog = await openChat();
+    const field = dialog.getByRole("textbox");
+    for (let turn = 1; turn <= CHAT_LIMITS.maxTurns; turn += 1) {
+      fireEvent.change(field, { target: { value: `Question ${turn}` } });
+      fireEvent.keyDown(field, { key: "Enter" });
+      await dialog.findByRole("button", { name: copy.send });
+      await waitFor(() =>
+        expect(dialog.getAllByText("Answer.", { selector: "[dir=auto]" })).toHaveLength(turn),
+      );
+    }
+
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: copy.open }));
+    const reopened = within(await screen.findByRole("dialog", { name: copy.title }));
+    await waitFor(() =>
+      expect(reopened.getByRole("button", { name: copy.restart })).toHaveFocus(),
+    );
   });
 
   it.each([true, false])("is in the command menu only when enabled: %s", async (enabled) => {

@@ -43,6 +43,9 @@ export function ChatPanel() {
   const [input, setInput] = React.useState("");
   const inputRef = React.useRef<HTMLTextAreaElement>(null);
   const logRef = React.useRef<HTMLDivElement>(null);
+  const formRef = React.useRef<HTMLFormElement>(null);
+  const restartRef = React.useRef<HTMLButtonElement>(null);
+  const focusInputOnReset = React.useRef(false);
   const [transport] = React.useState(
     () => new DefaultChatTransport({ api: "/api/chat", body: { locale } }),
   );
@@ -55,6 +58,23 @@ export function ChatPanel() {
   const isAtLimit = questions >= CHAT_LIMITS.maxTurns;
   const lastMessage = messages.at(-1);
   const lastReply = lastMessage?.role === "assistant" ? textOf(lastMessage) : "";
+  const showsLimit = isAtLimit && !isBusy;
+
+  // The field is disabled at the limit, so a keyboard user would be left on a dead control.
+  React.useEffect(() => {
+    if (!showsLimit) return;
+    const active = document.activeElement;
+    if (!active || active === document.body || formRef.current?.contains(active)) {
+      restartRef.current?.focus();
+    }
+  }, [showsLimit]);
+
+  // A disabled field cannot take focus, so wait until the reset has enabled it again.
+  React.useEffect(() => {
+    if (isAtLimit || !focusInputOnReset.current) return;
+    focusInputOnReset.current = false;
+    inputRef.current?.focus();
+  }, [isAtLimit]);
 
   const ask = (question: string) => {
     const text = question.trim();
@@ -66,9 +86,9 @@ export function ChatPanel() {
   };
 
   const restart = () => {
+    focusInputOnReset.current = true;
     setMessages([]);
     clearError();
-    inputRef.current?.focus();
   };
 
   return (
@@ -79,7 +99,7 @@ export function ChatPanel() {
         // On a touch screen the keyboard would cover the suggested questions.
         if (!window.matchMedia("(pointer: fine)").matches) return;
         event.preventDefault();
-        inputRef.current?.focus();
+        (isAtLimit ? restartRef : inputRef).current?.focus();
       }}
     >
       <div className="space-y-2 border-b border-border p-4 pe-12 text-start">
@@ -150,12 +170,12 @@ export function ChatPanel() {
               )}
             </div>
           )}
-          {isAtLimit && !isBusy && (
+          {showsLimit && (
             <div className="space-y-2 border-t border-border pt-4">
               <p>
                 <ChatLinkedText text={t("limit", { email: SITE.email })} />
               </p>
-              <Button variant="outline" size="sm" onClick={restart}>
+              <Button ref={restartRef} variant="outline" size="sm" onClick={restart}>
                 {t("restart")}
               </Button>
             </div>
@@ -163,12 +183,16 @@ export function ChatPanel() {
         </div>
       </div>
 
-      {/* Announces each reply once, when it is complete, instead of every word. */}
+      {/* Announces each reply once, when it is complete, instead of every word, and then the limit. */}
       <p role="status" className="sr-only">
-        {isBusy ? t("thinking") : !error && lastReply}
+        {isBusy
+          ? t("thinking")
+          : !error &&
+            [lastReply, showsLimit && t("limit", { email: SITE.email })].filter(Boolean).join(" ")}
       </p>
 
       <form
+        ref={formRef}
         className="flex items-end gap-2 border-t border-border p-4"
         onSubmit={(event) => {
           event.preventDefault();
