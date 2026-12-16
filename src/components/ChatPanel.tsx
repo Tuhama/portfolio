@@ -5,17 +5,16 @@ import { useChat } from "@ai-sdk/react";
 import { APICallError, DefaultChatTransport, isTextUIPart, type UIMessage } from "ai";
 import { useLocale, useTranslations } from "next-intl";
 import { Send, Square } from "lucide-react";
+import { ChatLinkedText } from "@/components/ChatLinkedText";
 import { Button } from "@/components/ui/button";
 import {
   DialogContent,
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { textLinkClass } from "@/components/ui/text-link";
 import { Textarea } from "@/components/ui/textarea";
 import type { ChatErrorCode } from "@/lib/chat/errors";
 import { CHAT_LIMITS } from "@/lib/chat/limits";
-import { splitLinks } from "@/lib/chat/links";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -35,27 +34,6 @@ function toVisibleError(error: Error): VisibleError {
 
 function textOf(message: UIMessage | undefined): string {
   return message?.parts.filter(isTextUIPart).map((part) => part.text).join("") ?? "";
-}
-
-function LinkedText({ text }: { text: string }) {
-  return splitLinks(text).map(({ text: label, href }, index) =>
-    href ? (
-      <a
-        key={index}
-        href={href}
-        dir="ltr"
-        className={textLinkClass}
-        {...(!href.startsWith("mailto:") && {
-          target: "_blank",
-          rel: "noopener noreferrer",
-        })}
-      >
-        {label}
-      </a>
-    ) : (
-      label
-    ),
-  );
 }
 
 export function ChatPanel() {
@@ -107,7 +85,7 @@ export function ChatPanel() {
       <div className="space-y-2 border-b border-border p-4 pe-12 text-start">
         <DialogTitle>{t("title")}</DialogTitle>
         <DialogDescription className="text-xs">
-          <LinkedText text={t("disclaimer", { email: SITE.email })} />
+          <ChatLinkedText text={t("disclaimer", { email: SITE.email })} />
         </DialogDescription>
       </div>
 
@@ -150,7 +128,7 @@ export function ChatPanel() {
               >
                 <span className="sr-only">{t(isVisitor ? "you" : "assistant")}: </span>
                 <div dir="auto">
-                  {isVisitor ? text : <LinkedText text={text} />}
+                  {isVisitor ? text : <ChatLinkedText text={text} />}
                 </div>
               </div>
             );
@@ -163,7 +141,7 @@ export function ChatPanel() {
           {visibleError && (
             <div role="alert" className="space-y-2 border-s-2 border-destructive ps-3">
               <p>
-                <LinkedText text={t(`errors.${visibleError}`, { email: SITE.email })} />
+                <ChatLinkedText text={t(`errors.${visibleError}`, { email: SITE.email })} />
               </p>
               {visibleError !== "refused" && (
                 <Button variant="outline" size="sm" onClick={() => void regenerate()}>
@@ -175,7 +153,7 @@ export function ChatPanel() {
           {isAtLimit && !isBusy && (
             <div className="space-y-2 border-t border-border pt-4">
               <p>
-                <LinkedText text={t("limit", { email: SITE.email })} />
+                <ChatLinkedText text={t("limit", { email: SITE.email })} />
               </p>
               <Button variant="outline" size="sm" onClick={restart}>
                 {t("restart")}

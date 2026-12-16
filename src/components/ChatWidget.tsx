@@ -4,6 +4,7 @@ import * as React from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { MessageCircle } from "lucide-react";
+import { ChatErrorBoundary } from "@/components/ChatErrorBoundary";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import {
@@ -41,7 +42,11 @@ export function ChatWidget() {
           {t("open")}
         </Button>
       </DialogTrigger>
-      {wasOpened && <ChatPanel />}
+      {wasOpened && (
+        <ChatErrorBoundary open={open}>
+          <ChatPanel />
+        </ChatErrorBoundary>
+      )}
     </Dialog>
   );
 }
