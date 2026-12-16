@@ -130,15 +130,16 @@
       },
       "bpro": {
         "role": "Senior Frontend Developer (Frontend Lead)",
-        "company": "BPro ERP · Remote · angestellt, 36 Std./Woche",
+        "company": "BPro ERP (Start-up in der Frühphase) · Remote · angestellt, 36 Std./Woche",
         "period": "02/2021 – 08/2025",
-        "description": "Frontend-Leitung eines SaaS-ERP mit 12 Modulen (150.000 Zeilen React und TypeScript) für mittelständische Unternehmen in der Golfregion, auf Arabisch und Englisch mit Rechts-nach-links-Layouts. Bis 05/2025 parallel zur Tätigkeit in der Finanzdirektion.",
+        "description": "Frontend-Leitung eines SaaS-ERP mit 12 Modulen (150.000 Zeilen React und TypeScript) für mittelständische Unternehmen in der Golfregion, mit responsiven Layouts auf Arabisch (von rechts nach links) und Englisch. Bis 05/2025 parallel zur Tätigkeit in der Finanzdirektion.",
         "highlights": [
           "Frontend-Architektur, Coding-Guidelines und ESLint-Regeln festgelegt; finale Prüfung aller Pull Requests; vier Junior-Entwickler betreut und Bewerbungsgespräche geführt.",
           "Die Oberflächen der Module Finanzen und Zahlungen umgesetzt: Kontenplan, Buchungssätze, Steuererklärungen, Bankschecks, Kundenzahlungen und Abstimmung.",
           "Seitenvorlagen und eine wiederverwendbare Komponentenbibliothek entwickelt, die in mehr als der Hälfte der über 1.300 Moduldateien genutzt wird.",
-          "Renderzeit von Berichten mit 10.000 Zeilen durch Paginierung und Listen-Virtualisierung von rund 20 Sekunden auf unter eine Sekunde gesenkt; Initialladezeit durch Code-Splitting reduziert.",
-          "Rollenbasierte Zugriffskontrolle (RBAC) durchgängig umgesetzt, von der Berechtigungsverwaltung bis zu gefilterten Routen und Navigation.",
+          "Renderzeit von Berichten mit 10.000 Zeilen durch Paginierung und Listen-Virtualisierung von rund 20 Sekunden auf unter eine Sekunde gesenkt; Initialladezeit durch Bundle-Analyse, Code-Splitting und Lazy Loading reduziert.",
+          "Den Ant-Design-Build mit CRACO für dynamischen Theme-Wechsel angepasst; die Anwendung später auf das neue Designsystem und Theming von Ant Design umgestellt.",
+          "Rollenbasierte Zugriffskontrolle (RBAC) durchgängig umgesetzt, von der Berechtigungsverwaltung bis zu gefilterten Routen und Navigation; Sicherheitseinstellungen per WebSockets synchron gehalten.",
           "Eine PDF-Report-Engine auf Basis von jsPDF entwickelt, die QtRPT-XML-Vorlagen mit Seitenbereichen, Ausdrücken, Bildern und Barcodes rendert.",
           "Die Datenschicht mit Redux Toolkit und RTK Query aufgebaut, mit Jest und Cypress getestet und über Jenkins-CI/CD mit Gitea ausgeliefert, in einem agilen Scrum-Team mit Jira und Confluence."
         ],
@@ -161,7 +162,8 @@
         "period": "07/2008 – 05/2025",
         "description": "Ab 07/2008 Software Engineer in der IT-Abteilung, ab 10/2018 Leitung der Abteilung Analyse und Software.",
         "highlights": [
-          "Als Software Engineer ein Lagerverwaltungssystem entworfen und entwickelt und es als Abteilungsleiterin weiterentwickelt (Spring-Boot-REST-API mit JWT, React, Ant Design); es ersetzte die Bestandsführung auf Papier.",
+          "Als Software Engineer ein Lagerverwaltungssystem samt Datenbank entworfen und entwickelt und es als Abteilungsleiterin weiterentwickelt (Spring-Boot-REST-API mit JWT, React, Ant Design); es ersetzte die Bestandsführung auf Papier.",
+          "Mit vertraulichen Finanzdaten der öffentlichen Verwaltung gearbeitet.",
           "Ein Team von bis zu vier Ingenieuren in Systemanalyse und Softwareentwicklung geführt.",
           "Bei jeder Einführung neuer landesweiter Systeme durch das Ministerium Dutzende Mitarbeitende geschult, darunter Steuersysteme, bei denen Verarbeitungsfehler rechtliche Haftung nach sich ziehen."
         ],
@@ -237,7 +239,7 @@
         "title": "Fallverwaltung für Kanzleien"
       },
       "stromblick": {
-        "description": "Open-Source-Dashboard zum deutschen Strommarkt auf Basis der SMARD-Daten. Interaktive ECharts-Diagramme für Strompreise und Erzeugung bleiben auch mit einem Jahr 15-Minuten-Daten flüssig, mit Datentabellen als barrierefreie Alternative. Ein KI-Assistent (Gemini, Tool Calling) erklärt einen Tag anhand der Daten des Dashboards. React 19, Express, Prisma und PostgreSQL in einem Turborepo-Monorepo mit gemeinsamen Zod-Schemas und OpenAPI-Dokumentation (Scalar). Barrierefreiheit mit axe getestet, Fehlerberichte über Sentry, Entscheidungen als Architecture Decision Records festgehalten, gehostet auf Vercel, Railway und Neon.",
+        "description": "Open-Source-Dashboard zum deutschen Strommarkt auf Basis der SMARD-Daten. Interaktive ECharts-Diagramme für Strompreise und Erzeugung bleiben auch mit einem Jahr 15-Minuten-Daten flüssig, mit Datentabellen als barrierefreie Alternative. Ein KI-Assistent (Gemini, Tool Calling) erklärt einen Tag anhand der Daten des Dashboards. React 19 sowie eine Express- und Prisma-API auf einem selbst entworfenen PostgreSQL-Schema in einem Turborepo-Monorepo mit gemeinsamen Zod-Schemas und OpenAPI-Dokumentation (Scalar). Barrierefreiheit mit axe getestet, Fehlerberichte über Sentry, dokumentiert in einer ausführlichen README und mehr als 20 Architecture Decision Records, gehostet auf Vercel, Railway und Neon.",
         "tags": [
           "React",
           "TypeScript",
@@ -278,11 +280,18 @@
           "OpenAPI (Scalar)",
           "Java Spring Boot",
           "SQL",
+          "Datenbankdesign",
           "MySQL",
           "PostgreSQL",
+          "Python (pandas, Masterarbeit)",
           "Gemini API",
+          "Claude API",
+          "Vercel AI SDK",
           "Docker",
+          "Kubernetes (Grundkenntnisse)",
           "Turborepo",
+          "pnpm",
+          "yarn",
           "Jenkins",
           "GitHub Actions",
           "Gitea",
@@ -307,6 +316,7 @@
           "Zustand",
           "Zod",
           "GraphQL (Grundkenntnisse)",
+          "WebSockets",
           "Tailwind CSS",
           "Ant Design",
           "Material UI",
@@ -318,6 +328,8 @@
           "Komponentenarchitektur",
           "Performance-Optimierung",
           "Core Web Vitals",
+          "Responsive Design",
+          "SEO",
           "Figma (Design-Umsetzung)"
         ],
         "title": "Frontend"

@@ -30,14 +30,15 @@ Client: law firm in Qatar · Remote · part-time
 
 02/2021 – 08/2025
 
-BPro ERP · Remote · employee, 36 h/week, alongside government role until 05/2025
+BPro ERP (early-stage startup) · Remote · employee, 36 h/week, alongside government role until 05/2025
 
-- **Frontend lead** for 4+ years of a 12-module React and TypeScript SaaS ERP (150,000 lines; Sales, Inventory, Finance, HR and more) for mid-sized companies in the Gulf region; Arabic and English with right-to-left layouts.
+- **Frontend lead** for 4+ years of a 12-module React and TypeScript SaaS ERP (150,000 lines; Sales, Inventory, Finance, HR and more) for mid-sized companies in the Gulf region; responsive layouts in Arabic (right-to-left) and English.
 - **Architecture & leadership:** defined the frontend architecture, coding guidelines and ESLint rules; final reviewer on all pull requests; mentored four junior developers and interviewed candidates.
 - **Finance and payments modules:** built the screens for chart of accounts, journal entries, tax filing, bank cheques, customer payments and reconciliation.
 - **Design system:** built page templates and a reusable component library adopted in over half of the 1,300+ module files.
-- **Performance:** cut 10,000-row report rendering from about 20 seconds to under a second with pagination and list virtualization; reduced initial load with code splitting.
-- **Security:** built role-based access control (RBAC) end to end, from permission management screens to permission-filtered routes and navigation.
+- **Performance:** cut 10,000-row report rendering from about 20 seconds to under a second with pagination and list virtualization; reduced initial load with bundle analysis, code splitting and lazy loading.
+- **Theming:** customised the Ant Design build with CRACO for dynamic theme switching; later moved the application to Ant Design’s new design system and theming.
+- **Security:** built role-based access control (RBAC) end to end, from permission management screens to permission-filtered routes and navigation; kept security settings in sync with WebSockets.
 - **PDF report engine:** built on jsPDF to render QtRPT XML templates with page bands, expressions, images and barcodes.
 - **Delivery:** Redux Toolkit and RTK Query; Jest and Cypress (E2E) tests; Jenkins CI/CD with Gitea; Scrum with Jira.
 
@@ -51,7 +52,8 @@ BPro ERP · Remote · employee, 36 h/week, alongside government role until 05/20
 
 Directorate of Finance (public finance authority) · Homs, Syria
 
-- **Warehouse Management System:** designed and built it as a software engineer, then led its further development as head (Spring Boot REST API with JWT, React, Ant Design); replaced paper-based stock records.
+- **Warehouse Management System:** designed and built it, including the database, as a software engineer, then led its further development as head (Spring Boot REST API with JWT, React, Ant Design); replaced paper-based stock records.
+- **Confidential data:** worked with sensitive government finance data.
 - **Team leadership:** led up to four engineers in systems analysis and software development.
 - **Staff training:** trained dozens of employees each time the ministry rolled out new systems.
 
@@ -66,17 +68,17 @@ MIDITEC · Damascus, Syria
 ## Open Source & Projects
 
 - **[@tuhama/translation-manager](https://www.npmjs.com/package/@tuhama/translation-manager) (npm):** open-source i18n management UI with AI-assisted translation.
-- **[Stromblick](https://github.com/Tuhama/stromblick) (live, v0.1.0):** open-source dashboard of Germany’s electricity market; Turborepo monorepo with React 19 and an Express and Prisma API on PostgreSQL (OpenAPI docs with Scalar), Docker, GitHub Actions CI/CD. Interactive ECharts price and generation charts that stay fast with a year of 15-minute data (downsampling, partial repaints), with data tables as an accessible fallback. Includes an AI assistant (Gemini API, tool calling, streamed answers) that explains a day using the dashboard’s own data. Accessibility tested with axe, errors reported to Sentry, decisions recorded in architecture decision records, hosted on Vercel, Railway and Neon.
-- **[Portfolio](https://tuhama.vercel.app/) (tuhama.vercel.app):** Next.js 16, TypeScript, Tailwind CSS; English, Arabic and German (next-intl); tested with Vitest.
+- **[Stromblick](https://github.com/Tuhama/stromblick) (live, v0.1.0):** open-source dashboard of Germany’s electricity market; Turborepo monorepo with React 19 and an Express and Prisma API on a self-designed PostgreSQL schema (OpenAPI docs with Scalar), Docker, GitHub Actions CI/CD. Interactive ECharts price and generation charts that stay fast with a year of 15-minute data (downsampling, partial repaints), with data tables as an accessible fallback. Includes an AI assistant (Gemini API, tool calling, streamed answers) that explains a day using the dashboard’s own data. Accessibility tested with axe, errors reported to Sentry, documented in a detailed README and more than 20 architecture decision records, hosted on Vercel, Railway and Neon.
+- **[Portfolio](https://tuhama.vercel.app/) (tuhama.vercel.app):** Next.js 16, TypeScript, Tailwind CSS; English, Arabic and German (next-intl); responsive; SEO with structured data, sitemap and language tags; AI chatbot (Claude API, Vercel AI SDK, streamed answers) with rate and cost limits; tested with Vitest; documented in the README.
 
 ## Skills
 
-- **Frontend:** React, TypeScript, JavaScript, React Router, Next.js (SSR/SSG), HTML5, CSS3, Material UI, Ant Design, Tailwind CSS, ECharts, component architecture, design systems, performance optimisation, Core Web Vitals (LCP, INP, CLS), accessibility (WCAG)
-- **State & data:** Redux Toolkit, RTK Query, TanStack Query, Zustand, Zod, REST APIs (OpenAPI), GraphQL (basics), Microsoft Graph API, i18n (i18next, next-intl)
+- **Frontend:** React, TypeScript, JavaScript, React Router, Next.js (SSR/SSG), HTML5, CSS3, Material UI, Ant Design, Tailwind CSS, ECharts, component architecture, design systems, responsive design, performance optimisation, Core Web Vitals (LCP, INP, CLS), accessibility (WCAG), SEO
+- **State & data:** Redux Toolkit, RTK Query, TanStack Query, Zustand, Zod, REST APIs (OpenAPI), GraphQL (basics), Microsoft Graph API, WebSockets, i18n (i18next, next-intl)
 - **Testing:** Jest, Vitest, Cypress, Playwright, Testing Library, Storybook, TDD
 - **Security:** XSS and CSRF prevention (CSP, secure cookies, security headers), OWASP, RBAC, MSAL, Microsoft Entra ID
-- **Backend:** Node.js (Express, Prisma), REST API design, SQL, Java Spring Boot, PostgreSQL, MySQL
-- **Tools & methods:** Figma (design-to-code), Git, GitHub Actions, Jenkins, Docker, Vite, Turborepo, Scrum, Jira, Confluence (technical documentation); AI-assisted development (Claude Code, Cursor, GitHub Copilot, CodeRabbit, MCP); LLM integration (Gemini API, tool calling)
+- **Backend:** Node.js (Express, Prisma), REST API design, Java Spring Boot, SQL, database design, PostgreSQL, MySQL, Python (pandas, thesis project)
+- **Tools & methods:** Figma (design-to-code), Git, GitHub Actions, Jenkins, Docker, Kubernetes (basics), Vite, Turborepo, pnpm, yarn, Scrum, Jira, Confluence (technical documentation); AI-assisted development (Claude Code, Cursor, GitHub Copilot, CodeRabbit, MCP); LLM integration (Claude API, Gemini API, Vercel AI SDK, tool calling)
 
 ## Education
 

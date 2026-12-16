@@ -130,15 +130,16 @@
       },
       "bpro": {
         "role": "Senior Frontend Developer (Frontend Lead)",
-        "company": "BPro ERP · Remote · employee, 36 h/week",
+        "company": "BPro ERP (early-stage startup) · Remote · employee, 36 h/week",
         "period": "02/2021 – 08/2025",
-        "description": "Led the frontend of a 12-module React and TypeScript SaaS ERP (150,000 lines) for mid-sized companies in the Gulf region, in Arabic and English with right-to-left layouts. Held alongside the government role until 05/2025.",
+        "description": "Led the frontend of a 12-module React and TypeScript SaaS ERP (150,000 lines) for mid-sized companies in the Gulf region, with responsive layouts in Arabic (right-to-left) and English. Held alongside the government role until 05/2025.",
         "highlights": [
           "Defined the frontend architecture, coding guidelines, and ESLint rules; final reviewer on all pull requests; mentored four junior developers and interviewed candidates.",
           "Built the finance and payments module screens: chart of accounts, journal entries, tax filing, bank cheques, customer payments, and reconciliation.",
           "Built page templates and a reusable component library adopted in over half of the 1,300+ module files.",
-          "Cut 10,000-row report rendering from about 20 seconds to under a second with pagination and list virtualization; reduced initial load with code splitting.",
-          "Built role-based access control (RBAC) end to end, from permission management screens to permission-filtered routes and navigation.",
+          "Cut 10,000-row report rendering from about 20 seconds to under a second with pagination and list virtualization; reduced initial load with bundle analysis, code splitting, and lazy loading.",
+          "Customised the Ant Design build with CRACO for dynamic theme switching; later moved the application to Ant Design’s new design system and theming.",
+          "Built role-based access control (RBAC) end to end, from permission management screens to permission-filtered routes and navigation; kept security settings in sync with WebSockets.",
           "Built a PDF report engine on jsPDF that renders QtRPT XML templates with page bands, expressions, images, and barcodes.",
           "Built the data layer with Redux Toolkit and RTK Query, tested with Jest and Cypress, and delivered through Jenkins CI/CD with Gitea in an agile Scrum team using Jira and Confluence."
         ],
@@ -161,7 +162,8 @@
         "period": "07/2008 – 05/2025",
         "description": "Software engineer in the IT department from 07/2008, and head of its analysis and software division from 10/2018.",
         "highlights": [
-          "Designed and built a Warehouse Management System as a software engineer, then led its further development as head (Spring Boot REST API with JWT, React, Ant Design); it replaced paper-based stock records.",
+          "Designed and built a Warehouse Management System, including the database, as a software engineer, then led its further development as head (Spring Boot REST API with JWT, React, Ant Design); it replaced paper-based stock records.",
+          "Worked with sensitive government finance data.",
           "Led up to four engineers in systems analysis and software development.",
           "Trained dozens of employees each time the ministry rolled out new nationwide systems, including tax systems where processing errors carry legal liability."
         ],
@@ -237,7 +239,7 @@
         "title": "Law Firm Case Management"
       },
       "stromblick": {
-        "description": "Open-source dashboard of Germany’s electricity market on SMARD open data. Interactive ECharts price and generation charts stay fast with a year of 15-minute data, with data tables as an accessible fallback. An AI assistant (Gemini, tool calling) explains a day using the dashboard’s own data. React 19, Express, Prisma, and PostgreSQL in a Turborepo monorepo with shared Zod schemas and OpenAPI docs (Scalar). Accessibility tested with axe, errors reported to Sentry, decisions recorded in architecture decision records, hosted on Vercel, Railway, and Neon.",
+        "description": "Open-source dashboard of Germany’s electricity market on SMARD open data. Interactive ECharts price and generation charts stay fast with a year of 15-minute data, with data tables as an accessible fallback. An AI assistant (Gemini, tool calling) explains a day using the dashboard’s own data. React 19 and an Express and Prisma API on a self-designed PostgreSQL schema, in a Turborepo monorepo with shared Zod schemas and OpenAPI docs (Scalar). Accessibility tested with axe, errors reported to Sentry, documented in a detailed README and more than 20 architecture decision records, hosted on Vercel, Railway, and Neon.",
         "tags": [
           "React",
           "TypeScript",
@@ -278,11 +280,18 @@
           "OpenAPI (Scalar)",
           "Java Spring Boot",
           "SQL",
+          "Database design",
           "MySQL",
           "PostgreSQL",
+          "Python (pandas, thesis project)",
           "Gemini API",
+          "Claude API",
+          "Vercel AI SDK",
           "Docker",
+          "Kubernetes (basics)",
           "Turborepo",
+          "pnpm",
+          "yarn",
           "Jenkins",
           "GitHub Actions",
           "Gitea",
@@ -307,6 +316,7 @@
           "Zustand",
           "Zod",
           "GraphQL (basics)",
+          "WebSockets",
           "Tailwind CSS",
           "Ant Design",
           "Material UI",
@@ -318,6 +328,8 @@
           "Component architecture",
           "Performance optimisation",
           "Core Web Vitals",
+          "Responsive design",
+          "SEO",
           "Figma (design-to-code)"
         ],
         "title": "Frontend"
